@@ -1,0 +1,23 @@
+{
+ "bins_5mb": {
+  "path": "/home/ubuntu/fragmentomics/data/zenodo_10627372/x_lucas/reproduce_lucas_wflow/code/preprocessing/bins_5mb.csv",
+  "md5": "dc7fddf62ce423769ca8cc48581e57f6"
+ },
+ "epi_bins": {
+  "path": "/home/ubuntu/fragmentomics/data/artemis2024/data/Epi_Reference_Bins.csv",
+  "md5": "fa86f1ff2c1a276d8f5d5e5e5dc74c99"
+ },
+ "target55": {
+  "path": "/home/ubuntu/fragmentomics/data/PlasmaToolsHiseq.hg19/data-derived/target55.csv",
+  "md5": "69bd3c839dc64d5749b84b2a83580953"
+ },
+ "refbins54": {
+  "path": "/home/ubuntu/fragmentomics/data/PlasmaToolsHiseq.hg19/data-derived/refbins54.csv",
+  "md5": "b98dbf196be43a09be5f3d3d44878e46"
+ },
+ "n_delfi_bins": 532,
+ "n_delfi_features": 473,
+ "n_epi_bins": 559,
+ "n_epi_features": 551,
+ "n_motif_bins": 6087
+}

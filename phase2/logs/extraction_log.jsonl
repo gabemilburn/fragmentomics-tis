@@ -1,0 +1,16 @@
+{"entry": "EE87797", "status": "ok", "runtime_s": 16.2, "rows": 24630133, "peak_rss_mb": 14827.1, "time": 1796159748.4149399}
+{"entry": "EE87898", "status": "ok", "runtime_s": 17.3, "rows": 26047837, "peak_rss_mb": 14751.6, "time": 1796159749.604345}
+{"entry": "EE88028", "status": "ok", "runtime_s": 14.5, "rows": 20897965, "peak_rss_mb": 14600.3, "time": 1796159754.7189732}
+{"entry": "EE88272", "status": "ok", "runtime_s": 19.4, "rows": 31464147, "peak_rss_mb": 14942.8, "time": 1796159758.2740984}
+{"entry": "EE88089", "status": "ok", "runtime_s": 22.9, "rows": 37493842, "peak_rss_mb": 14987.4, "time": 1796159766.0057952}
+{"entry": "EE87889", "status": "ok", "runtime_s": 31.3, "rows": 62025492, "peak_rss_mb": 15822.7, "time": 1796159767.0215259}
+{"entry": "EE88192", "status": "ok", "runtime_s": 36.6, "rows": 61439073, "peak_rss_mb": 15642.6, "time": 1796159776.1541274}
+{"entry": "EE87852", "status": "ok", "runtime_s": 43.9, "rows": 83956367, "peak_rss_mb": 15591.5, "time": 1796159782.126936}
+{"entry": "EE88312", "status": "ok", "runtime_s": 34.3, "rows": 64945519, "peak_rss_mb": 15563.6, "time": 1796159782.1641557}
+{"entry": "EE88004", "status": "ok", "runtime_s": 42.9, "rows": 83119097, "peak_rss_mb": 15730.4, "time": 1796159803.5834277}
+{"entry": "EE87789", "status": "ok", "runtime_s": 23.7, "rows": 36266475, "peak_rss_mb": 15167.8, "time": 1796159951.0147603}
+{"entry": "EE87787", "status": "ok", "runtime_s": 25.8, "rows": 39652452, "peak_rss_mb": 14958.9, "time": 1796159962.1015913}
+{"entry": "EE87793", "status": "ok", "runtime_s": 19.4, "rows": 37560382, "peak_rss_mb": 15064.1, "time": 1796159962.5715392}
+{"entry": "EE87786", "status": "ok", "runtime_s": 25.7, "rows": 40729187, "peak_rss_mb": 15229.1, "time": 1796159965.0909219}
+{"entry": "EE87791", "status": "ok", "runtime_s": 24.7, "rows": 39572055, "peak_rss_mb": 15079.5, "time": 1796159965.3866313}
+{"entry": "EE87795", "status": "ok", "runtime_s": 21.1, "rows": 28478834, "peak_rss_mb": 14911.9, "time": 1796159967.6146204}

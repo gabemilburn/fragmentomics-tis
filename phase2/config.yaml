@@ -1,0 +1,39 @@
+assembly: hg19
+paths:
+  frag_dir: /home/ubuntu/fragmentomics/data/p2frag        # downloaded FinaleDB fragment files (outside git)
+  ref_dir: /home/ubuntu/fragmentomics/data/p2ref          # genome FASTA and derived arrays (outside git)
+  artemis: /home/ubuntu/fragmentomics/data/artemis2024
+  lucas_wflow: /home/ubuntu/fragmentomics/data/zenodo_10627372/x_lucas/reproduce_lucas_wflow
+  plasmatools_hiseq: /home/ubuntu/fragmentomics/data/PlasmaToolsHiseq.hg19
+  delfi_reference: /home/ubuntu/fragmentomics/data/delfi_scripts/sample_reference.csv
+  id_map: ../audit/cristiano_id_map.csv
+  cache: cache
+finaledb:
+  api: https://finaledb.research.cchmc.org/api/v1
+  files: https://s3.us-east-2.amazonaws.com/finaledb.epifluidlab.cchmc.org
+
+# Fragment filters. B1/B2 follow PlasmaTools.lucas (01-bed_to_granges.r, gcCorrectTarget, binFrags).
+filters:
+  min_mapq: 30
+  max_width: 999            # upstream keeps width < 1000
+  chroms: [chr1, chr2, chr3, chr4, chr5, chr6, chr7, chr8, chr9, chr10, chr11, chr12, chr13, chr14, chr15,
+           chr16, chr17, chr18, chr19, chr20, chr21, chr22, chrX]
+
+# Length classes cached per region x GC stratum (closed integer ranges, bp).
+# ARTEMIS short = [100,150], long = [151,250]; 151-220 kept separable for the classic DELFI ratio.
+length_classes:
+  ultrashort: [1, 99]
+  short: [100, 150]
+  long_a: [151, 220]
+  long_b: [221, 250]
+  multinuc: [251, 999]
+gc_strata: 101               # fragment GC rounded to 0.01 -> index 0..100
+length_hist: [1, 999]        # global 1-bp histogram range (features use 50..350)
+motif_k: 4
+motif_bin: 500000            # regional end-motif grid; 5 Mb = 10 fine bins (aligned at 0)
+
+extract:
+  workers: 12
+  download_workers: 4
+  chunk_rows: 4000000
+  keep_fragments: false      # delete fragment file after successful extraction (checksum + URL retained)
