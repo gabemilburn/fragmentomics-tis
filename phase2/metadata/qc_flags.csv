@@ -1,0 +1,6 @@
+entry,study,sample_name,flag,action
+EE86274,Snyder2016,IH01,"FinaleDB file truncated: chr17 partial, chr18-22 and chrX absent (row count equals FinaleDB fragNum, so upstream)",exclude from all feature use
+EE87874,Cristiano2019,CGCRC304,"very low depth: 1.26 M fragments (0.06x); in ARTEMIS TOO set",keep for reproduction; flag/exclude in depth-sensitive analyses
+EE87808,Cristiano2019,,"no sample record or disease in FinaleDB",exclude from labelled analyses
+EE87930,Cristiano2019,,"no sample record or disease in FinaleDB",exclude from labelled analyses
+EE88324,Cristiano2019,CGPLPA95,"second run of PGDX17740P (same specimen as EE88323)",use one run per specimen

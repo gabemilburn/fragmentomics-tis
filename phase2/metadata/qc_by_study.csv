@@ -1,0 +1,5 @@
+study,runs,rows_M_median,retained_frac_median,mapq30_frac_median,median_width,frac_lt100_median,short_long_ratio_median,mean_frag_gc_median,depth_x_median,depth_x_min,dropped_gc_frac_median,zero_delfi_bins_max,zero_epi_bins_max
+Cristiano2019,540,39.392,0.9305,0.9454,167.0,0.0005,0.223,42.1061,1.9993,0.0614,0.0003,0,0
+Jiang2015,225,32.7449,0.9239,0.9416,171.0,0.001,0.1194,40.4738,1.7048,1.0317,0.0015,0,0
+Snyder2016,60,47.8283,0.8874,0.9024,147.0,0.2534,0.6634,39.448,1.8852,0.7566,0.0068,52,83
+Sun2019,31,22.5147,0.8148,0.8397,149.0,0.0669,0.9299,34.1832,0.9739,0.2087,0.0167,0,0
