@@ -1,0 +1,9 @@
+[Parallel(n_jobs=18)]: Using backend LokyBackend with 18 concurrent workers.
+[Parallel(n_jobs=18)]: Done  36 tasks      | elapsed:   10.9s
+[Parallel(n_jobs=18)]: Done 126 tasks      | elapsed:   30.1s
+[Parallel(n_jobs=18)]: Done 252 tasks      | elapsed:   50.2s
+[Parallel(n_jobs=18)]: Done 414 tasks      | elapsed:  1.1min
+[Parallel(n_jobs=18)]: Done 612 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=18)]: Done 846 tasks      | elapsed:  1.6min
+[Parallel(n_jobs=18)]: Done 1050 out of 1050 | elapsed:  2.1min finished
+['E1', 'E2', 'E3']: 1050 tasks in 123s -> {'ok': 1025, 'unavailable: pca components > min(n_train-1, n_features) in a inner training set': 25}

@@ -1,0 +1,93 @@
+{
+ "rule": "mean repeated-CV macro-F1, top-1 tie breaker; SVM and kernel variants chosen per feature set (B1, B3)",
+ "entries": [
+  {
+   "model": "logreg_l2",
+   "fset": "B1",
+   "pca": null,
+   "source_exp": "B",
+   "cv_macro_f1": 0.621,
+   "cv_top1": 0.6257
+  },
+  {
+   "model": "logreg_l2",
+   "fset": "B3",
+   "pca": null,
+   "source_exp": "A",
+   "cv_macro_f1": 0.6715,
+   "cv_top1": 0.6832
+  },
+  {
+   "model": "logreg_enet",
+   "fset": "B3",
+   "pca": null,
+   "source_exp": "A",
+   "cv_macro_f1": 0.6704,
+   "cv_top1": 0.6841
+  },
+  {
+   "model": "tabpfn",
+   "fset": "B1",
+   "pca": null,
+   "source_exp": "B",
+   "cv_macro_f1": 0.6678,
+   "cv_top1": 0.6708
+  },
+  {
+   "model": "tabpfn",
+   "fset": "B3",
+   "pca": null,
+   "source_exp": "A",
+   "cv_macro_f1": 0.6513,
+   "cv_top1": 0.6664
+  },
+  {
+   "model": "mlp",
+   "fset": "B3",
+   "pca": null,
+   "source_exp": "A",
+   "cv_macro_f1": 0.6605,
+   "cv_top1": 0.6752
+  },
+  {
+   "model": "svm_rbf_wide",
+   "fset": "B1",
+   "pca": null,
+   "source_exp": "E1",
+   "cv_macro_f1": 0.5725,
+   "cv_top1": 0.5876
+  },
+  {
+   "model": "svm_rbf_wide",
+   "fset": "B3",
+   "pca": null,
+   "source_exp": "E1",
+   "cv_macro_f1": 0.6273,
+   "cv_top1": 0.6487
+  },
+  {
+   "model": "klr_auto",
+   "fset": "B1",
+   "pca": null,
+   "source_exp": "E2",
+   "cv_macro_f1": 0.637,
+   "cv_top1": 0.6407
+  },
+  {
+   "model": "krr_rbf",
+   "fset": "B3",
+   "pca": null,
+   "source_exp": "E2",
+   "cv_macro_f1": 0.6803,
+   "cv_top1": 0.6876
+  },
+  {
+   "model": "tabpfn",
+   "fset": "B3",
+   "pca": 125,
+   "source_exp": "E3",
+   "cv_macro_f1": 0.6891,
+   "cv_top1": 0.6929
+  }
+ ]
+}

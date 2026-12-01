@@ -2,3 +2,4 @@
 __pycache__/
 *.pyc
 phase1/outputs/cache/
+phase1/outputs/extension/cache/

@@ -77,3 +77,27 @@ def test_metric_class_alignment():
     proba = np.eye(K)[[1, 1, 2, 3, 4, 5, 6]] * 0.6 + np.eye(K)[y] * 0.3 + 0.1 / K
     s = metrics.scores(y, proba.argmax(1), proba, K)
     assert s["top1"] == pytest.approx(6 / 7) and s["top2"] == 1.0
+
+
+def test_kernel_heads_match_reference_solvers():
+    from sklearn.kernel_ridge import KernelRidge
+    from sklearn.linear_model import LogisticRegression
+    from p1 import kernels
+    rng = np.random.default_rng(0)
+    X, y, Xt = rng.normal(size=(60, 40)), np.repeat(np.arange(3), 20), rng.normal(size=(15, 40))
+    for kern, mult in [("linear", None), ("rbf", 0.5), ("laplacian", 1.0)]:
+        krr = kernels.KernelRidgeClassifier(kernel=kern, gamma_mult=mult, lam=0.3).fit(X, y)
+        ref = KernelRidge(alpha=0.3, kernel="precomputed").fit(krr._k(X), np.eye(3)[y])
+        assert np.allclose(krr.decision_function(Xt), ref.predict(krr._k(Xt)))
+        preds = kernels.candidate_predictions(X, y, Xt, [{"kernel": kern, "gamma_mult": mult, "lam": 0.3}], "squared")
+        assert (preds[0] == krr.predict(Xt)).all()
+    # linear-kernel KLR is L2 logistic regression on X / sqrt(p) with C = 1 / (n * lam)
+    klr = kernels.KernelLogisticClassifier(kernel="linear", lam=0.05).fit(X, y)
+    lr = LogisticRegression(l1_ratio=0.0, C=1 / (60 * 0.05), tol=1e-10, max_iter=10000).fit(X / np.sqrt(40), y)
+    assert np.allclose(klr.predict_proba(Xt), lr.predict_proba(Xt / np.sqrt(40)), atol=1e-4)
+
+
+def test_extension_grids():
+    from p1 import models
+    assert len(models.candidates("svm_rbf_wide")) == 30 and len(models.candidates("svm_linear")) == 6
+    assert [len(models.candidates(f"{f}_{k}")) for f in ("krr", "klr") for k in ("linear", "rbf", "laplacian", "auto")] == [7, 35, 35, 77] * 2

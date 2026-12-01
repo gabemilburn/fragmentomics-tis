@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 
-from . import data, models, splits
+from . import data, extension, models, splits
 from .evaluate import Task, run_cached
 
 LEARNED = [m for m in data.config()["models"] if m != "majority"]
@@ -58,12 +58,13 @@ def tasks(exp: str, model_names: list[str]) -> list[Task]:
 
 
 def run(exps: list[str], model_names: list[str], workers: int, limit: int | None):
-    ts = [t for e in exps for t in tasks(e, model_names) if not t.path.exists()][:limit]
+    ts = [t for e in exps for t in (extension.tasks(e) if e.startswith("E") else tasks(e, model_names))
+          if not t.path.exists() and t.model in model_names][:limit]
     cpu = [t for t in ts if t.model not in models.GPU]
     gpu = [t for t in ts if t.model in models.GPU]
     t0 = time.time()
     # Heavy models first so the pool drains evenly.
-    cost = {"catboost": 0, "xgboost": 1, "random_forest": 2, "mlp": 3, "logreg_enet": 4}
+    cost = {"catboost": 0, "xgboost": 1, "random_forest": 2, "mlp": 3, "logreg_enet": 4, "klr_auto": 5, "klr_rbf": 6, "klr_laplacian": 6}
     cpu.sort(key=lambda t: cost.get(t.model, 9))
     status = Parallel(n_jobs=workers, verbose=5)(delayed(run_cached)(t, 1) for t in cpu)
     status += [run_cached(t) for t in gpu]
@@ -84,12 +85,14 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("prepare")
     r = sub.add_parser("run")
-    r.add_argument("exp", nargs="+", choices=["A", "B", "C1", "C2"])
-    r.add_argument("--models", nargs="+", default=ALL)
+    r.add_argument("exp", nargs="+", choices=["A", "B", "C1", "C2", "E1", "E2", "E3", "E4"])
+    r.add_argument("--models", nargs="+", default=ALL + list(data.config()["extension"]["models"]))
     r.add_argument("--workers", type=int, default=data.config()["runtime"]["cpu_workers"])
     r.add_argument("--limit", type=int)
     sub.add_parser("collect")
     sub.add_parser("report")
+    for c in ("ext-collect", "ext-select", "ext-analyze", "ext-report"):
+        sub.add_parser(c)
     a = ap.parse_args()
     match a.cmd:
         case "prepare":
@@ -102,6 +105,18 @@ def main():
             collect()
         case "report":
             from .report import report
+            report()
+        case "ext-collect":
+            from .collect import collect
+            json.dump(environment(), open(data.out("extension", "results", "environment.json"), "w"), indent=1)
+            collect(("extension",))
+        case "ext-select":
+            print(json.dumps(extension.select_shortlist(), indent=1))
+        case "ext-analyze":
+            from .analysis import analyze
+            analyze()
+        case "ext-report":
+            from .report_ext import report
             report()
 
 

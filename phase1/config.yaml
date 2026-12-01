@@ -71,3 +71,32 @@ runtime:
 published_reference:
   model: ARTEMIS_DELFI_raw_Ensemble
   delfi_model: Mathios_DELFI
+
+# Phase I extension (../phase1_fragmentomics_extension.md). Full grids, no candidate cap; outputs under outputs/extension.
+extension:
+  out: outputs/extension
+  E1: {models: [svm_rbf_wide, svm_linear], feature_sets: [B1, B2, B3]}
+  E2: {models: [krr_linear, krr_rbf, krr_laplacian, krr_auto, klr_linear, klr_rbf, klr_laplacian, klr_auto],
+       feature_sets: [B1, B2, B3]}
+  E3:
+    models: [logreg_l2, tabpfn]
+    pca: [10, 25, 50, 100]          # B1 for both models; B3 for L2 only (TabPFN B3 PCA reused from C1)
+    controls: {B1: 60, B3: 125}     # ordinary PCA at the modality-wise total
+    modality_pcs: {cov: 25, ratio: 25, zscore: 10, states: 25, histone: 15, repeat: 25}
+  E4: {seed: 20000}
+  bootstrap: {n: 2000, seed: 42}
+  models:
+    svm_rbf_wide:
+      grid: {C: [0.1, 1, 10, 100, 1000, 10000], gamma_mult: [0.001, 0.01, 0.1, 1, 10]}
+      reference: {C: 1, gamma_mult: 1}
+    svm_linear:
+      grid: {C: [0.1, 1, 10, 100, 1000, 10000]}
+      reference: {C: 1}
+    krr_linear: {grid: {kernel: [linear], lam: &krr_lam [0.0001, 0.001, 0.01, 0.1, 1, 10, 100]}}
+    krr_rbf: {grid: {kernel: [rbf], gamma_mult: &gm [0.001, 0.01, 0.1, 1, 10], lam: *krr_lam}}
+    krr_laplacian: {grid: {kernel: [laplacian], gamma_mult: *gm, lam: *krr_lam}}
+    krr_auto: {union: [krr_linear, krr_rbf, krr_laplacian]}
+    klr_linear: {grid: {kernel: [linear], lam: &klr_lam [0.00001, 0.0001, 0.001, 0.01, 0.1, 1, 10]}}
+    klr_rbf: {grid: {kernel: [rbf], gamma_mult: *gm, lam: *klr_lam}}
+    klr_laplacian: {grid: {kernel: [laplacian], gamma_mult: *gm, lam: *klr_lam}}
+    klr_auto: {union: [klr_linear, klr_rbf, klr_laplacian]}

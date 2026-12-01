@@ -8,13 +8,15 @@ SECONDARY = ["top2", "balanced_acc", "auroc"]
 
 
 def scores(y: np.ndarray, pred: np.ndarray, proba: np.ndarray | None, k: int) -> dict:
+    """proba: class probabilities or raw class scores (rank-based metrics only)."""
     out = {"top1": np.mean(pred == y),
            "macro_f1": f1_score(y, pred, average="macro", labels=range(k), zero_division=0),
            "balanced_acc": balanced_accuracy_score(y, pred), "top2": np.nan, "auroc": np.nan}
     if proba is not None and np.isfinite(proba).all():
         top2 = np.argsort(-proba, axis=1, kind="stable")[:, :2]
         out["top2"] = np.mean((top2 == y[:, None]).any(axis=1))
-        out["auroc"] = roc_auc_score(y, proba / proba.sum(1, keepdims=True), multi_class="ovr", average="macro", labels=range(k))
+        # macro one-vs-rest: equals sklearn's multiclass 'ovr' for probabilities and also accepts raw class scores (KRR)
+        out["auroc"] = np.mean([roc_auc_score(y == c, proba[:, c]) for c in range(k)])
     return out
 
 

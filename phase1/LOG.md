@@ -38,3 +38,28 @@ Resume instructions: `cd phase1 && ../.venv/bin/python -m p1.cli run <EXP>` skip
 - 09:50 UTC: C1 finished (800 tasks, 0 failures; no PCA dimension exceeded min(n_train−1, p)). All 2,325 tasks ok.
   `collect` + `report` regenerated; C1 − A paired differences added. Lung recall checked by specimen source (no difference
   between the 12 Cristiano and 19 lung-monitoring specimens). REPORT.md written. Phase I complete.
+
+## Extension (`../phase1_fragmentomics_extension.md`), 2026-12-01
+
+Code: `p1/kernels.py` (KRR/KLR), `p1/extension.py` (E1–E4 task lists, E4 shortlist), `p1/analysis.py` (comparisons, E5, E6),
+`p1/report_ext.py`; config section `extension`. Outputs under `outputs/extension/` (cache gitignored); Phase I results untouched.
+Commands (from `phase1/`): `python -m p1.cli run E1 E2 E3`, `ext-collect`, `ext-select` (writes `outputs/extension/manifests/E4_shortlist.json`),
+`run E4`, `ext-collect`, `ext-analyze`, `ext-report`.
+
+- 14:05 UTC: verified sklearn 1.9 `LogisticRegression` uses the summed loss (gradient of mean CE + λ/2‖W‖² vanishes at the
+  solution with C = 1/(nλ)); tests added: KRR equals `KernelRidge(kernel='precomputed')`, linear-kernel KLR equals L2 logistic
+  regression on X/√p, grid sizes 30/6/7/35/35/77.
+- Protocol notes: extension grids are complete (reference first for the SVMs, Cartesian order otherwise; ties → first).
+  KRR solves (K + λI)A = Y via the training-Gram eigendecomposition (shared across λ). Macro OvR AUROC is now computed as
+  the mean of per-class binary AUROCs (identical for probabilities; needed for KRR raw scores). PCA feasibility is checked on the
+  smallest set PCA is fitted to (inner training sets when tuned).
+- 14:10 UTC: E1 (150), E2 (600), E3 (500) tasks done in ~6 min total, 0 failures, 0 convergence retries, no negative-eigenvalue flags.
+  Infeasible: L2 on B3 ordinary PCA-125 (inner training sets have 119–120 patients) → reported unavailable, not reduced.
+  TabPFN on B3 PCA-125 (outer training, 180 patients) is feasible.
+- Linear SVM: all six C values give identical inner predictions in every fold (separable standardized data) → ties, reference
+  C=1. Expanded RBF SVM: ties in 72–84% of folds; selections spread over C 100–10,000, γ-mult 0.001–0.1 (0.001 = grid edge in 16–28%).
+  KLR selects the smallest λ (1e-5) in 64–100% of folds and KRR-Laplacian the smallest λ (1e-4) in 72–84%: boundary hits,
+  reported, grids not expanded (per spec).
+- 14:25 UTC: E4 shortlist saved before LOOCV (rule: repeated-CV macro-F1, top-1 tie break, SVM/kernel per feature set):
+  L2 B1/B3, EN B3, TabPFN B1/B3, MLP B3, RBF SVM (expanded) B1/B3, KLR inner-selected B1, KRR RBF B3, TabPFN B3 PCA-125.
+  ID check before LOO: patient map equals the audited one, 226 distinct patients. E4 launched (2,486 tasks; seed 20000 + index).
