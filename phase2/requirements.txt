@@ -1,0 +1,4 @@
+pyarrow==26.0.1
+scikit-misc==0.5.3
+requests==2.34.2
+# plus ../phase1/requirements.txt (numpy, pandas, scikit-learn, tabpfn, matplotlib, pyyaml, joblib)
