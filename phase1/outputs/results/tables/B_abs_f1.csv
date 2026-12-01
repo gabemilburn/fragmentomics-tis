@@ -1,2 +1,9 @@
 model,B1,B2,B3
+LogReg L2,62.1,62.6,67.1
+LogReg EN,62.3,62.6,67.0
+RBF SVM,57.8,60.5,62.2
+Random forest,58.0,56.7,58.1
+XGBoost,58.4,57.7,58.6
+CatBoost,58.9,59.3,62.2
+MLP,62.6,63.0,66.0
 TabPFN,66.8,63.9,65.1

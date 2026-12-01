@@ -1,1 +1,2 @@
 [Parallel(n_jobs=18)]: Using backend LokyBackend with 18 concurrent workers.
+['C1']: 100 tasks in 6980s -> {'ok': 100}

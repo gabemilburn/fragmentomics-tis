@@ -1,0 +1,8 @@
+[Parallel(n_jobs=18)]: Using backend LokyBackend with 18 concurrent workers.
+[Parallel(n_jobs=18)]: Done  36 tasks      | elapsed:    4.9s
+[Parallel(n_jobs=18)]: Done 126 tasks      | elapsed:   22.1s
+[Parallel(n_jobs=18)]: Done 252 tasks      | elapsed:   30.2s
+[Parallel(n_jobs=18)]: Done 414 tasks      | elapsed:   37.4s
+[Parallel(n_jobs=18)]: Done 612 tasks      | elapsed:   40.5s
+[Parallel(n_jobs=18)]: Done 700 out of 700 | elapsed:   44.2s finished
+['C1', 'C2']: 700 tasks in 44s -> {'ok': 700}

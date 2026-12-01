@@ -31,3 +31,7 @@ Resume instructions: `cd phase1 && ../.venv/bin/python -m p1.cli run <EXP>` skip
 - CatBoost is the bottleneck: ~65–70 min per tuned outer task (12 candidates × 3 inner fits + refit, library-default
   boosting on CPU, one thread). All 20 cores are saturated by single-threaded fits (no oversubscription), so no
   parallelism overhead to remove. Projected A+B completion ≈ 11:00–11:30 UTC, then C1/C2 (~1 h). No protocol change.
+- 09:43 UTC: A+B CPU run finished (544 tasks, 16,109 s, 0 failures). C2 for all models finished (900 tasks, 0 failures,
+  SVM calibration feasible in every learning-curve subset). C1 running. MLP raises the expected ConvergenceWarning at the fixed
+  300-epoch budget in every fit (recorded, no retry by design). No logistic-regression retries were needed.
+  Observation (not acted on): SVM selects the grid corner C=100, gamma=0.1×scale in 22/25 A folds.
