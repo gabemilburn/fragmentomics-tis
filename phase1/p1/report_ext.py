@@ -88,6 +88,7 @@ def fig_tuning():
     f = pd.read_csv(out("E6_param_frequencies.csv"))
     f["pca"] = f.pca.map(norm_pca)
     f["cond"] = f.exp + " " + f.model.map(LABEL) + " " + f.fset + np.where(f.pca != "", " PCA" + f.pca, "")
+    n_folds = f.groupby(["cond", "param"])["count"].sum().groupby("cond").max()
     panels = [("L2 logistic: C", f.model == "logreg_l2", "C"), ("Elastic net: C", f.model == "logreg_enet", "C"),
               ("Elastic net: l1_ratio", f.model == "logreg_enet", "l1_ratio"),
               ("RBF SVM: C", f.model.isin(["svm_rbf", "svm_rbf_wide"]), "C"), ("RBF SVM: gamma multiplier", f.model.isin(["svm_rbf", "svm_rbf_wide"]), "gamma_mult"),
@@ -100,17 +101,17 @@ def fig_tuning():
         grid = sorted({c[prm] for m in g.model.unique() for c in models.candidates(m) if prm in c}, key=lambda v: (isinstance(v, str), v))
         t = g.dropna(subset=["value"]).assign(value=lambda d: d.value.map(label)).pivot_table(
             index="cond", columns="value", values="count", aggfunc="sum", fill_value=0)
-        t = t.reindex(columns=[label(v) for v in grid], fill_value=0) / 25
+        t = t.reindex(columns=[label(v) for v in grid], fill_value=0).div(n_folds[t.index], axis=0)
         ax.imshow(t, cmap="Blues", vmin=0, vmax=1, aspect="auto")
         for i, j in np.ndindex(t.shape):
             if t.iat[i, j] > 0:
-                ax.text(j, i, f"{t.iat[i, j]:.2f}".lstrip("0"), ha="center", va="center", fontsize=6,
+                ax.text(j, i, f"{t.iat[i, j]:.2f}".lstrip("0") if t.iat[i, j] >= 0.005 else "<.01", ha="center", va="center", fontsize=6,
                         color="white" if t.iat[i, j] > 0.5 else "#191919")
         ax.set_xticks(range(t.shape[1]), t.columns, rotation=45, fontsize=7)
         ax.set_yticks(range(t.shape[0]), t.index, fontsize=6)
         ax.set_title(title)
         ax.grid(False)
-    fig.suptitle("Fraction of the 25 outer folds selecting each grid value (full grids shown; bandwidth rows of inner-selected models\n"
+    fig.suptitle("Fraction of outer folds (25; 226 for E4 LOO) selecting each grid value (full grids shown; bandwidth rows of inner-selected models\n"
                  "omit folds that chose the linear kernel)", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     save(fig, "E6_tuning.png")
@@ -146,5 +147,7 @@ def report():
                                                          retries=("retries", "sum"), warnings=("n_warnings", "sum")).round(2).reset_index()
     tables["failures"] = t[t.status != "ok"].groupby(["exp", "model", "fset", "pca", "status"]).size().rename("tasks").reset_index()
     for k, v in tables.items():
+        if "pca" in v:
+            v["pca"] = v.pca.map(norm_pca)
         data.out("extension", "results", "tables", f"{k}.md").write_text(md(v))
     print(sorted(tables))

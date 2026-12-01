@@ -1,1 +1,12 @@
 [Parallel(n_jobs=18)]: Using backend LokyBackend with 18 concurrent workers.
+[Parallel(n_jobs=18)]: Done  36 tasks      | elapsed:  6.2min
+[Parallel(n_jobs=18)]: Done 126 tasks      | elapsed: 19.4min
+[Parallel(n_jobs=18)]: Done 252 tasks      | elapsed: 41.8min
+[Parallel(n_jobs=18)]: Done 414 tasks      | elapsed: 67.6min
+[Parallel(n_jobs=18)]: Done 612 tasks      | elapsed: 72.6min
+[Parallel(n_jobs=18)]: Done 846 tasks      | elapsed: 73.3min
+[Parallel(n_jobs=18)]: Done 1116 tasks      | elapsed: 74.1min
+[Parallel(n_jobs=18)]: Done 1422 tasks      | elapsed: 75.2min
+[Parallel(n_jobs=18)]: Done 1764 tasks      | elapsed: 76.2min
+[Parallel(n_jobs=18)]: Done 1808 out of 1808 | elapsed: 76.2min finished
+['E4']: 1808 tasks in 4572s -> {'ok': 1808}

@@ -3,6 +3,8 @@
 Implements `../phase1_fragmentomics_experiment_overview.md`: seven-class tissue-of-origin prediction on the published
 ARTEMIS–DELFI matrix (226 specimens × 2,322 features) with repeated patient-grouped nested CV.
 Results and interpretation: [`REPORT.md`](REPORT.md). Progress and deviations: [`LOG.md`](LOG.md).
+Extension (E1–E6: expanded SVM, kernel ridge/logistic, PCA, LOOCV, ensembles, diagnostics): [`REPORT_EXTENSION.md`](REPORT_EXTENSION.md);
+run with `python -m p1.cli run E1 E2 E3`, `ext-collect`, `ext-select`, `run E4`, `ext-collect`, `ext-analyze`, `ext-report` (outputs in `outputs/extension/`).
 
 ## Setup
 

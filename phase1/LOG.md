@@ -63,3 +63,8 @@ Commands (from `phase1/`): `python -m p1.cli run E1 E2 E3`, `ext-collect`, `ext-
 - 14:25 UTC: E4 shortlist saved before LOOCV (rule: repeated-CV macro-F1, top-1 tie break, SVM/kernel per feature set):
   L2 B1/B3, EN B3, TabPFN B1/B3, MLP B3, RBF SVM (expanded) B1/B3, KLR inner-selected B1, KRR RBF B3, TabPFN B3 PCA-125.
   ID check before LOO: patient map equals the audited one, 226 distinct patients. E4 launched (2,486 tasks; seed 20000 + index).
+- 15:50 UTC: E4 done (CPU 1,808 tasks in 76 min, GPU 678 TabPFN tasks in 40 min), 0 failures. LOO top-1: TabPFN B1 68.6,
+  L2 B1 62.8 (= published DELFI-only), KLR B1 63.7, L2 B3 69.0, EN B3 69.5, MLP B3 72.1, TabPFN B3 PCA-125 65.5.
+  Report fixes: E3 explained variance now taken from either model (PCA identical to 1e-15), so B3 PCA-125 is included; tuning
+  heatmap normalized per condition (E4 has 226 folds); LOO ensemble rows printed without "± nan".
+- `REPORT_EXTENSION.md` written. Extension complete; per spec, no further search rounds.

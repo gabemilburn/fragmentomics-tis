@@ -74,7 +74,7 @@ def paired(rep: pd.DataFrame, a: tuple, b: tuple) -> dict:
 
 
 def fmt(m, s):
-    return "NA" if pd.isna(m) else f"{100 * m:.1f} ± {100 * s:.1f}"
+    return "NA" if pd.isna(m) else f"{100 * m:.1f}" if pd.isna(s) else f"{100 * m:.1f} ± {100 * s:.1f}"
 
 
 # ---- E5: disagreement --------------------------------------------------------------------------------------------------
@@ -283,10 +283,11 @@ def analyze():
     rows = [unreduced(("", m, fs, "")) for m in cfg["E3"]["models"] for fs in ("B1", "B3")] + list(e3.itertuples(index=False, name=None))
     comparison(rep, rows, {"unreduced": unreduced}).sort_values(["model", "fset"], kind="stable").to_csv(out("E3_comparison.csv"), index=False)
     t = pd.read_csv(out("tasks.csv"))
-    ev = frame(t[(t.exp == "E3") & (t.status == "ok")])
+    # PCA is fitted identically for both classifiers, so keep one record per (representation, outer fold)
+    ev = frame(t[(t.exp == "E3") & (t.status == "ok")]).drop_duplicates(["fset", "pca", "repeat", "fold"])
     ev = pd.DataFrame([v if isinstance(v, dict) else {"total": v} for v in ev.explained_variance.map(json.loads)]).assign(
-        model=ev.model.values, fset=ev.fset.values, pca=ev.pca.values)
-    ev = ev[ev.model == "logreg_l2"].drop(columns="model").groupby(["fset", "pca"]).agg(["mean", "min", "max"]).round(3).dropna(axis=1, how="all")
+        fset=ev.fset.values, pca=ev.pca.values)
+    ev = ev.groupby(["fset", "pca"]).agg(["mean", "min", "max"]).round(3).dropna(axis=1, how="all")
     ev.columns = [f"{a}_{b}" for a, b in ev.columns]
     ev.reset_index().to_csv(out("E3_explained_variance.csv"), index=False)
 
