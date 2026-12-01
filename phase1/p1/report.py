@@ -82,10 +82,12 @@ def fig_b(s: pd.DataFrame):
     fig, axes = plt.subplots(1, 2, figsize=(8, 0.4 * s.model.nunique() + 1.2))
     for ax, m in zip(axes, metrics.PRIMARY):
         p = s.pivot(index="model", columns="fset", values=f"{m}_mean").loc[models_present(s)]
-        im = ax.imshow(p, cmap="Blues", vmin=0.1, vmax=0.8, aspect="auto")
+        lo, hi = p.min().min() - 0.03, p.max().max()
+        ax.imshow(p, cmap="Blues", vmin=lo, vmax=hi, aspect="auto")
         for i, j in np.ndindex(p.shape):
             v = p.iat[i, j]
-            ax.text(j, i, f"{100 * v:.1f}", ha="center", va="center", fontsize=8, color="white" if v > 0.5 else "#191919")
+            ax.text(j, i, f"{100 * v:.1f}", ha="center", va="center", fontsize=8,
+                    color="white" if v > (lo + hi) / 2 else "#191919")
         ax.set_xticks(range(p.shape[1]), [f"{c}\n({len(data.feature_columns(c))})" for c in p.columns])
         ax.set_yticks(range(p.shape[0]), [LABEL[x] for x in p.index])
         ax.set_title({"top1": "Top-1 accuracy (%)", "macro_f1": "Macro-F1 (%)"}[m])
@@ -152,6 +154,12 @@ def report():
         small_multiples(c1, "pca", "C1_pca.png", "PCA components (dotted: unreduced, tuned A result)", a, logx=True)
         ev = tasks[tasks.exp == "C1"].groupby("pca").explained_variance.agg(["mean", "min", "max"]).round(3).reset_index()
         out["C1_ev"] = ev
+        rc = pd.concat([rep[rep.exp == "C1"], rep[(rep.exp == "A") & (rep.model != "majority")].assign(pca=0)])
+        d1 = pd.concat([metrics.paired(rc, "pca", 0, p, ["model"]) for p in data.config()["experiments"]["C1"]["pca"]])
+        d1.to_csv(data.out("results", "C1_paired_differences_vs_A.csv"), index=False)
+        pcs = data.config()["experiments"]["C1"]["pca"]
+        out["C1_diff"] = (d1.pivot(index="model", columns="contrast", values="top1_mean").loc[models_present(d1), [f"{p}-0" for p in pcs]]
+                          .mul(100).round(1).rename(index=LABEL, columns=lambda c: f"PCA{c[:-2]} − A").reset_index())
         out["C1"] = c1.pivot(index="model", columns="pca", values="top1_mean").loc[models_present(c1)].mul(100).round(1).rename(index=LABEL).reset_index()
     c2 = summ[summ.exp == "C2"]
     if len(c2):

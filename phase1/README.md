@@ -44,7 +44,8 @@ resume; failures are written as `*.failed.pkl` and retried on the next run.
 | `p1/metrics.py`, `p1/collect.py` | repeat-level metrics, aggregation, published reference |
 | `p1/report.py` | figures and tables |
 | `outputs/manifests/` | `audit.json`, `patient_map.csv`, `feature_manifest.csv`, `outer_splits.csv`, `learning_curve_subsets.csv`, `candidates.json` |
-| `outputs/results/` | `predictions.csv.gz` (held-out class + 7 probabilities per specimen/task), `tasks.csv` (params, inner scores, runtime, warnings, patient counts), `metrics_*.csv`, `B_paired_differences.csv`, `environment.json` |
+| `outputs/results/` | `predictions.csv.gz` (held-out class + 7 probabilities per specimen/task), `tasks.csv` (params, inner scores, runtime, warnings, patient counts), `metrics_*.csv`, `B_paired_differences.csv`, `C1_paired_differences_vs_A.csv`, `published_reference.csv`, `environment.json`, `tables/` |
+| `outputs/figures/` | report figures |
 
 ## Protocol decisions fixed before model fitting
 

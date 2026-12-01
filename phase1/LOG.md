@@ -35,3 +35,6 @@ Resume instructions: `cd phase1 && ../.venv/bin/python -m p1.cli run <EXP>` skip
   SVM calibration feasible in every learning-curve subset). C1 running. MLP raises the expected ConvergenceWarning at the fixed
   300-epoch budget in every fit (recorded, no retry by design). No logistic-regression retries were needed.
   Observation (not acted on): SVM selects the grid corner C=100, gamma=0.1×scale in 22/25 A folds.
+- 09:50 UTC: C1 finished (800 tasks, 0 failures; no PCA dimension exceeded min(n_train−1, p)). All 2,325 tasks ok.
+  `collect` + `report` regenerated; C1 − A paired differences added. Lung recall checked by specimen source (no difference
+  between the 12 Cristiano and 19 lung-monitoring specimens). REPORT.md written. Phase I complete.
