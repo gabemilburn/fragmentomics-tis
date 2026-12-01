@@ -21,3 +21,7 @@ Resume instructions: `cd phase1 && ../.venv/bin/python -m p1.cli run <EXP>` skip
   repeat, every outer training set supports 3 grouped inner folds with all classes). Learning-curve subsets: all classes present
   at every fraction.
 - 05:15 UTC: smoke test on outer fold 0 OK for all CPU models (top-1 0.54–0.63, majority 0.24). Per-task cost: CatBoost >8 min, XGBoost ~5 min, RF ~1.5 min, MLP ~45 s, others seconds. Launched A+B (CPU models, 18 single-thread workers); log in outputs/logs/run_AB.log.
+- 05:35 UTC: TabPFN license token provided (stored in ~/.tabpfn/token, not in the repo). Pinned checkpoint
+  `tabpfn-v3.5-20260909.safetensors` (tabpfn 10.3.0, `ModelVersion.V3_5`); checkpoint limits 20,000 features / 160 classes,
+  so raw 2,322-feature input is supported. Ensemble count pinned to 8 (the package's `auto` value at this data size).
+  TabPFN runs on the H100 (~4 s per task) alongside the CPU pool.

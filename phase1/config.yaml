@@ -61,6 +61,8 @@ models:
   tabpfn:
     reference: {}
     model_version: v3.5
+    checkpoint: tabpfn-v3.5-20260909.safetensors
+    n_estimators: 8   # the package's 'auto' value for this data, pinned so every condition uses the same ensemble
 
 runtime:
   cpu_workers: 18

@@ -75,7 +75,8 @@ def _estimator(name: str, p: dict, seed: int, threads: int):
 def _tabpfn(seed: int):
     from tabpfn import TabPFNClassifier
     from tabpfn.constants import ModelVersion
-    return TabPFNClassifier.create_default_for_version(ModelVersion(config()["models"]["tabpfn"]["model_version"]),
+    cfg = config()["models"]["tabpfn"]
+    return TabPFNClassifier.create_default_for_version(ModelVersion(cfg["model_version"]), n_estimators=cfg["n_estimators"],
                                                        device="cuda", random_state=seed)
 
 
