@@ -1,0 +1,71 @@
+paths:
+  artemis: /home/ubuntu/fragmentomics/data/artemis2024
+  matrix: code/cfDNA_Models/Multi_Cancer_TissueOfOrigin/Cohorts/Cristiano_Train.csv
+  published_scores: data/Cristiano_TOO/Results/Cross_Validation_scores.csv
+  kmer_expected: data/Kmer_Distributions/Expected.csv
+  lung_monitoring: data/Lung_Monitoring/dynamics.csv
+  delfi_reference: /home/ubuntu/fragmentomics/data/delfi_scripts/sample_reference.csv
+  id_map: ../audit/cristiano_id_map.csv
+  out: outputs
+
+target: Tumor_Type
+id: id
+classes: [Breast, Cholangiocarcinoma, Colorectal, Gastric, Lung, Ovarian, Pancreatic]
+expected_class_counts: {Breast: 54, Pancreatic: 34, Lung: 31, Ovarian: 28, Gastric: 27, Colorectal: 27, Cholangiocarcinoma: 25}
+
+feature_sets:
+  B1: [cov, ratio, zscore]
+  B2: [cov, ratio, zscore, states, histone]
+  B3: [cov, ratio, zscore, states, histone, repeat]
+expected_modality_counts: {cov: 473, ratio: 473, zscore: 39, states: 420, histone: 131, repeat: 786}
+
+cv:
+  repeats: [42, 43, 44, 45, 46]
+  outer_folds: 5
+  inner_folds: 3
+  inner_seed: "1000 + 10*repeat + fold"   # zero-based repeat/fold indices; also the per-fold model seed
+  tuning_metric: macro_f1
+  max_candidates: 12
+  candidate_seed: 2026
+
+experiments:
+  A: {feature_set: B3}
+  B: {feature_sets: [B1, B2]}
+  C1: {feature_set: B3, pca: [10, 25, 50, 100]}
+  C2: {feature_set: B3, fractions: [0.25, 0.5, 0.75, 1.0]}
+
+models:
+  majority:
+    reference: {}
+  logreg_l2:
+    grid: {C: [0.001, 0.01, 0.1, 1, 10, 100]}
+    reference: {C: 1}
+  logreg_enet:
+    grid: {C: [0.001, 0.01, 0.1, 1, 10, 100], l1_ratio: [0.1, 0.5, 0.9]}
+    reference: {C: 0.1, l1_ratio: 0.5}
+  svm_rbf:
+    grid: {C: [0.1, 1, 10, 100], gamma_mult: [0.1, 1, 10]}
+    reference: {C: 1, gamma_mult: 1}
+  random_forest:
+    grid: {max_depth: [null, 5, 10, 20], min_samples_leaf: [1, 2, 5, 10], max_features: [sqrt, 0.1, 0.3]}
+    reference: {max_depth: null, min_samples_leaf: 2, max_features: sqrt}
+  xgboost:
+    grid: {max_depth: [2, 3, 5], learning_rate: [0.03, 0.1], n_estimators: [100, 300], min_child_weight: [1, 5], reg_lambda: [1, 10]}
+    reference: {max_depth: 3, learning_rate: 0.1, n_estimators: 100, min_child_weight: 1, reg_lambda: 1}
+  catboost:
+    grid: {depth: [3, 4, 6], learning_rate: [0.03, 0.1], iterations: [100, 300], l2_leaf_reg: [1, 3, 10]}
+    reference: {depth: 4, learning_rate: 0.1, iterations: 100, l2_leaf_reg: 3}
+  mlp:
+    grid: {hidden_layer_sizes: [[32], [64], [128], [64, 32]], alpha: [0.0001, 0.01, 0.1], learning_rate_init: [0.0003, 0.001]}
+    reference: {hidden_layer_sizes: [64], alpha: 0.01, learning_rate_init: 0.001}
+  tabpfn:
+    reference: {}
+    model_version: v3.5
+
+runtime:
+  cpu_workers: 18
+  threads_per_fit: 1
+
+published_reference:
+  model: ARTEMIS_DELFI_raw_Ensemble
+  delfi_model: Mathios_DELFI

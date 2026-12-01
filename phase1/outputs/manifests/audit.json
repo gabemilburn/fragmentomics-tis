@@ -1,0 +1,83 @@
+{
+ "n_specimens": 226,
+ "n_patients": 226,
+ "max_specimens_per_patient": 1,
+ "unique_ids": true,
+ "n_features": 2322,
+ "all_numeric_finite": true,
+ "constant_columns": 0,
+ "class_counts": {
+  "Breast": 54,
+  "Pancreatic": 34,
+  "Lung": 31,
+  "Ovarian": 28,
+  "Gastric": 27,
+  "Colorectal": 27,
+  "Cholangiocarcinoma": 25
+ },
+ "modality_counts": {
+  "cov": 473,
+  "histone": 131,
+  "ratio": 473,
+  "repeat": 786,
+  "states": 420,
+  "zscore": 39
+ },
+ "feature_set_sizes": {
+  "B1": 985,
+  "B2": 1536,
+  "B3": 2322
+ },
+ "nested": true,
+ "patient_sources": {
+  "delfi_sample_reference": 207,
+  "artemis_lung_monitoring": 19
+ },
+ "id_map_disagreements": 0,
+ "split_checks": {
+  "outer_partitions": 25,
+  "issues": 0
+ },
+ "learning_curve_counts": {
+  "0.25": {
+   "patients": [
+    45,
+    47
+   ],
+   "specimens": [
+    45,
+    47
+   ]
+  },
+  "0.5": {
+   "patients": [
+    89,
+    92
+   ],
+   "specimens": [
+    89,
+    92
+   ]
+  },
+  "0.75": {
+   "patients": [
+    134,
+    136
+   ],
+   "specimens": [
+    134,
+    136
+   ]
+  },
+  "1.0": {
+   "patients": [
+    180,
+    181
+   ],
+   "specimens": [
+    180,
+    181
+   ]
+  }
+ }
+}

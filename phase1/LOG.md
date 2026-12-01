@@ -1,0 +1,22 @@
+# Phase I execution log
+
+Resume instructions: `cd phase1 && ../.venv/bin/python -m p1.cli run <EXP>` skips any task whose cache file exists
+(`outputs/cache/`, not committed). Collected results in `outputs/results/` are committed.
+
+## 2026-12-01
+
+- 04:35 UTC: environment created (`.venv`, see `requirements.txt`). Hardware: 20 CPU cores, 104 GB RAM, 1× H100 80 GB.
+- TabPFN 3.5 (`tabpfn` 10.3.0, checkpoint `tabpfn-v3.5-20260909`) needs a one-time Prior Labs license acceptance
+  (`TABPFN_TOKEN`). Not available yet; TabPFN runs are deferred until the token is provided.
+- Audit (`outputs/manifests/audit.json`): 226 specimens, 2,322 finite numeric features, 0 constant columns, class counts
+  as expected. Patient resolution: 207 specimens via DELFI `sample_reference.csv` (`WGS ID` → `Patient`), 19 lung-monitoring
+  specimens via ARTEMIS `data/Lung_Monitoring/dynamics.csv` (`sample` → `Patient`). 226 distinct patients, labels consistent,
+  no disagreement with `audit/cristiano_id_map.csv`. CGPLPA95 has two FinaleDB runs but one ARTEMIS specimen (PGDX17740P).
+  All groups are singletons, so patient-balanced metrics equal specimen-level metrics.
+- Feature manifest: cov 473, ratio 473, zscore 39, states 420, histone 131 (H3K*/H4K* columns), repeat 786 (exactly the
+  `Expected.csv` families with total_kmers > 1000). B1 985 ⊂ B2 1,536 ⊂ B3 2,322. Epi features (states/histone) are
+  GC-corrected fragment coverage in 1 Mb bins chosen from external annotations (`ARTEMIS_Pipeline/05_epi_pipeline`), so the
+  B2 "reasonably inferred" assignment is consistent with the code; no change to the working partition.
+- Splits: 25 outer partitions verified (no patient leakage, all 7 classes in every train/test, every specimen tested once per
+  repeat, every outer training set supports 3 grouped inner folds with all classes). Learning-curve subsets: all classes present
+  at every fraction.
