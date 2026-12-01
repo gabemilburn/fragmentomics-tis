@@ -43,7 +43,8 @@ def fig_a(s: pd.DataFrame, ref: float):
         ax.barh(y + off, s[f"{m}_mean"], height=0.34, xerr=s[f"{m}_std"], color=c, label=lab,
                 error_kw={"elinewidth": 0.8, "capsize": 2, "ecolor": GREY})
     ax.axvline(ref, color=GREY, ls="--", lw=1)
-    ax.text(ref, len(s) - 0.4, f" Published ARTEMIS–DELFI top-1 {100 * ref:.1f}%\n (LOO, different protocol)", fontsize=7, color=GREY, va="bottom")
+    ax.text(ref, 1.01, f"Published ARTEMIS–DELFI top-1 {100 * ref:.1f}% (LOO, different protocol)", fontsize=7, color=GREY,
+            ha="center", va="bottom", transform=ax.get_xaxis_transform())
     ax.set_yticks(y, [LABEL[m] for m in s.index])
     ax.invert_yaxis()
     ax.set_xlim(0, 1)
@@ -115,10 +116,6 @@ def small_multiples(df: pd.DataFrame, x: str, name: str, xlabel: str, base: pd.D
     fig.supxlabel(xlabel)
     fig.tight_layout()
     save(fig, name)
-
-
-def md(df: pd.DataFrame) -> str:
-    return df.to_markdown(index=False) if hasattr(df, "to_markdown") else df.to_string(index=False)
 
 
 def report():

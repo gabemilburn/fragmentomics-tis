@@ -25,3 +25,9 @@ Resume instructions: `cd phase1 && ../.venv/bin/python -m p1.cli run <EXP>` skip
   `tabpfn-v3.5-20260909.safetensors` (tabpfn 10.3.0, `ModelVersion.V3_5`); checkpoint limits 20,000 features / 160 classes,
   so raw 2,322-feature input is supported. Ensemble count pinned to 8 (the package's `auto` value at this data size).
   TabPFN runs on the H100 (~4 s per task) alongside the CPU pool.
+- 06:30 UTC: TabPFN A, B, C2 complete (175 tasks, 0 failures); C1 running. A: top-1 66.6 ± 1.3, macro-F1 65.1 ± 1.4.
+  Published references reproduced from shipped LOO scores: ARTEMIS_DELFI_raw_Ensemble 65.9% top-1 / 80.1% top-2 (all 226),
+  Mathios_DELFI 62.8%, ARTEMIS_Ensemble 57.1%.
+- CatBoost is the bottleneck: ~65–70 min per tuned outer task (12 candidates × 3 inner fits + refit, library-default
+  boosting on CPU, one thread). All 20 cores are saturated by single-threaded fits (no oversubscription), so no
+  parallelism overhead to remove. Projected A+B completion ≈ 11:00–11:30 UTC, then C1/C2 (~1 h). No protocol change.

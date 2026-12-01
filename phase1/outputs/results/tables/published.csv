@@ -1,0 +1,3 @@
+model,n,top1,top2
+ARTEMIS_DELFI_raw_Ensemble,226,65.9,80.1
+Mathios_DELFI,226,62.8,78.3

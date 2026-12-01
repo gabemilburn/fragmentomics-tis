@@ -1,0 +1,6 @@
+frac,n_train_patients,n_train_patients,n_train_specimens,n_train_specimens
+,min,max,min,max
+0.25,45,47,45,47
+0.5,89,92,89,92
+0.75,134,136,134,136
+1.0,180,181,180,181

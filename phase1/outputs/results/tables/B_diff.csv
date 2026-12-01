@@ -1,0 +1,4 @@
+model,contrast,Δ top-1,Δ macro-F1
+TabPFN,B2-B1,-2.7 ± 1.0,-2.9 ± 1.1
+TabPFN,B3-B2,2.3 ± 0.9,1.3 ± 0.8
+TabPFN,B3-B1,-0.4 ± 0.8,-1.6 ± 0.7
