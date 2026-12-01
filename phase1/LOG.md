@@ -20,3 +20,4 @@ Resume instructions: `cd phase1 && ../.venv/bin/python -m p1.cli run <EXP>` skip
 - Splits: 25 outer partitions verified (no patient leakage, all 7 classes in every train/test, every specimen tested once per
   repeat, every outer training set supports 3 grouped inner folds with all classes). Learning-curve subsets: all classes present
   at every fraction.
+- 05:15 UTC: smoke test on outer fold 0 OK for all CPU models (top-1 0.54–0.63, majority 0.24). Per-task cost: CatBoost >8 min, XGBoost ~5 min, RF ~1.5 min, MLP ~45 s, others seconds. Launched A+B (CPU models, 18 single-thread workers); log in outputs/logs/run_AB.log.

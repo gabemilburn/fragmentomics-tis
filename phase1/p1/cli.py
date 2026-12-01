@@ -57,18 +57,18 @@ def tasks(exp: str, model_names: list[str]) -> list[Task]:
     raise KeyError(exp)
 
 
-def run(exp: str, model_names: list[str], workers: int, limit: int | None):
-    ts = [t for t in tasks(exp, model_names) if not t.path.exists()][:limit]
+def run(exps: list[str], model_names: list[str], workers: int, limit: int | None):
+    ts = [t for e in exps for t in tasks(e, model_names) if not t.path.exists()][:limit]
     cpu = [t for t in ts if t.model not in models.GPU]
     gpu = [t for t in ts if t.model in models.GPU]
     t0 = time.time()
     # Heavy models first so the pool drains evenly.
-    cost = {"logreg_enet": 0, "catboost": 1, "xgboost": 2, "mlp": 3, "random_forest": 4}
+    cost = {"catboost": 0, "xgboost": 1, "random_forest": 2, "mlp": 3, "logreg_enet": 4}
     cpu.sort(key=lambda t: cost.get(t.model, 9))
     status = Parallel(n_jobs=workers, verbose=5)(delayed(run_cached)(t, 1) for t in cpu)
     status += [run_cached(t) for t in gpu]
     tally = pd.Series(status).value_counts().to_dict()
-    print(f"{exp}: {len(ts)} tasks in {time.time() - t0:.0f}s -> {tally}")
+    print(f"{exps}: {len(ts)} tasks in {time.time() - t0:.0f}s -> {tally}")
 
 
 def environment() -> dict:
@@ -84,7 +84,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("prepare")
     r = sub.add_parser("run")
-    r.add_argument("exp", choices=["A", "B", "C1", "C2"])
+    r.add_argument("exp", nargs="+", choices=["A", "B", "C1", "C2"])
     r.add_argument("--models", nargs="+", default=ALL)
     r.add_argument("--workers", type=int, default=data.config()["runtime"]["cpu_workers"])
     r.add_argument("--limit", type=int)
