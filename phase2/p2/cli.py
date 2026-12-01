@@ -46,6 +46,7 @@ def main():
             entries = [e for e in m[m.selected].entry if pipeline.done(e)]
             print(f"assembling {len(entries)} cached samples")
             assemble.build_all(entries, workers=a.workers or 8)
+            assemble.derive()
             m.set_index("entry").loc[entries].to_csv("features/rows.csv")
         case "validate":
             from . import validate
@@ -54,6 +55,9 @@ def main():
             from . import validate
             summ, diff = validate.classification()
             print(summ.to_string(), diff.to_string(), sep="\n")
+            for g in ("cov", "ratio", "zscore"):                       # per-group TabPFN diagnostic
+                summ, diff = validate.classification(models=("tabpfn",), groups=(g,), tag=f"_{g}")
+                print(g, summ.to_string(), diff.to_string(), sep="\n")
 
 
 if __name__ == "__main__":

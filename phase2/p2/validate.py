@@ -132,7 +132,7 @@ def plots(ours: pd.DataFrame, pub: pd.DataFrame, feats: pd.DataFrame):
 
 # --- matched classification -----------------------------------------------------------------------------------
 
-def classification(models=("logreg_l2", "tabpfn")) -> pd.DataFrame:
+def classification(models=("logreg_l2", "tabpfn"), groups=("cov", "ratio", "zscore"), tag: str = "") -> pd.DataFrame:
     """Phase I saved folds restricted to TOO specimens present in FinaleDB; same partitions for both matrices."""
     from p1 import data as p1data, metrics
     from p1.evaluate import Task, fit, tune
@@ -144,7 +144,7 @@ def classification(models=("logreg_l2", "tabpfn")) -> pd.DataFrame:
     too = pd.read_csv(path("artemis") / MATRICES.format("TissueOfOrigin"), usecols=["id", "Tumor_Type"]).set_index("id")
     ids = [i for i in too.index if i in rec.index]
     folds = folds[folds.id.isin(ids)]
-    b1 = cols(pub, "cov") + cols(pub, "ratio") + cols(pub, "zscore")
+    b1 = [c for g in groups for c in cols(pub, g)]
     mats = {"published": pub.loc[ids, b1].to_numpy(float), "reconstructed": rec.loc[ids, b1].to_numpy(float)}
     preds = []
     for (r, f), g in folds.groupby(["repeat", "fold"]):
@@ -153,21 +153,26 @@ def classification(models=("logreg_l2", "tabpfn")) -> pd.DataFrame:
         y = np.array([classes.index(t) for t in too.loc[ids, "Tumor_Type"]])
         grp = g.patient.to_numpy()
         seed = 1000 + 10 * r + f
-        for name, X in mats.items():
-            for mdl in models:
+        for mdl in models:
+            fitted = {}
+            for name, X in mats.items():
                 t = Task("B", mdl, "B1", r, f)
                 params = tune(t, X[tr], y[tr], grp[tr], seed)[0] if mdl == "logreg_l2" else {}
-                est, _ = fit(mdl, params, seed, X[tr], y[tr])
-                p = est.predict_proba(X[te])
+                fitted[name] = fit(mdl, params, seed, X[tr], y[tr])[0]
+            # diagnostic: train on published rows of training patients, predict reconstructed rows of disjoint test patients
+            for name, est, Xte in (("published", fitted["published"], mats["published"]),
+                                   ("reconstructed", fitted["reconstructed"], mats["reconstructed"]),
+                                   ("transfer_pub_to_rec", fitted["published"], mats["reconstructed"])):
+                p = est.predict_proba(Xte[te])
                 preds.append(pd.DataFrame({"matrix": name, "model": mdl, "repeat": r, "fold": f, "id": np.array(ids)[te],
                                            "y": y[te], "pred": p.argmax(1)}).join(pd.DataFrame(p, columns=[f"p{i}" for i in range(len(classes))])))
         print(f"partition {r}/{f} done", flush=True)
     pred = pd.concat(preds)
-    pred.to_csv(out("validation", "classification_predictions.csv"), index=False)
+    pred.to_csv(out("validation", f"classification_predictions{tag}.csv"), index=False)
     rep = metrics.per_repeat(pred, ["matrix", "model"], len(classes))
-    rep.to_csv(out("validation", "classification_per_repeat.csv"), index=False)
+    rep.to_csv(out("validation", f"classification_per_repeat{tag}.csv"), index=False)
     summ = metrics.summarize(rep, ["matrix", "model"])
     diff = metrics.paired(rep, "matrix", "published", "reconstructed", ["model"])
-    summ.to_csv(out("validation", "classification_summary.csv"), index=False)
-    diff.to_csv(out("validation", "classification_paired.csv"), index=False)
+    summ.to_csv(out("validation", f"classification_summary{tag}.csv"), index=False)
+    diff.to_csv(out("validation", f"classification_paired{tag}.csv"), index=False)
     return summ, diff

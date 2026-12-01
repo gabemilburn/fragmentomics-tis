@@ -1,5 +1,6 @@
 """Bounded download -> extract -> delete pipeline over manifest entries; resumable from completed caches."""
 import json
+import multiprocessing as mp
 import subprocess
 import time
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, ThreadPoolExecutor, wait
@@ -48,7 +49,7 @@ def run(entries: pd.DataFrame, workers: int | None = None, dl_workers: int | Non
     todo = [r for r in entries.itertuples() if not done(r.entry)]
     print(f"{len(entries) - len(todo)} cached, {len(todo)} to extract", flush=True)
     path("frag_dir").mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(dl_workers) as dl, ProcessPoolExecutor(workers) as px:
+    with ThreadPoolExecutor(dl_workers) as dl, ProcessPoolExecutor(workers, mp_context=mp.get_context("forkserver")) as px:
         pending, it, n_ok = {}, iter(todo), 0
         def refill():
             while len(pending) < 2 * workers:

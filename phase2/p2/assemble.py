@@ -228,3 +228,29 @@ def build_all(entries: list[str], workers: int = 8) -> dict[str, pd.DataFrame]:
     for k, v in large.items():
         v.to_parquet(out("features", "large", f"{k}.parquet"))
     return tables | large
+
+
+def derive() -> pd.DataFrame:
+    """Model-ready derived matrices (from features/*.parquet) and the column manifest. Reference-dependent arm
+    z-scores use the fixed published ref54 panel; cohort/fold-specific panels belong to the modelling stage."""
+    from .config import out
+    f = lambda k: pd.read_parquet(out("features", f"{k}.parquet"))
+    pre = f("b1_prereference")
+    z = zscores(pre.filter(like="armmean_"), ref54_arm_stats())
+    b1 = pd.concat([pre.filter(regex="^(cov|ratio)_"), z], axis=1)
+    mot = f("motif4_counts").iloc[:, :256]
+    ln = f("length_counts")
+    derived = {"b1_ref54": b1, "motif4_freq": mot.div(mot.sum(1), axis=0),
+               "length_freq_50_350": ln.filter(regex=r"^len_\d+$").pipe(lambda x: x.div(x.sum(1), axis=0))}
+    for k, v in derived.items():
+        v.to_parquet(out("features", f"{k}.parquet"))
+    fam = {"b1_prereference": "B1 cov_/ratio_ (final, per-sample scaled) + pre-reference arm means",
+           "b1_ref54": "B1 model-ready: cov_, ratio_, zscore_ vs published ref54 healthy panel",
+           "b2_epi": "B2 chromatin-state (states_*) and histone (H3K*/H4K*) bin coverage, per-sample scaled",
+           "length_counts": "integer fragment-length counts 50-350 bp + under/overflow",
+           "length_freq_50_350": "length frequencies 50-350 bp", "motif4_counts": "4-mer end-motif counts + invalid totals",
+           "motif4_freq": "4-mer end-motif frequencies", "mds_5mb": "regional MDS on 5 Mb grid + global MDS",
+           "qc": "sample-level QC"}
+    man = pd.concat([pd.DataFrame({"table": k, "column": f(k).columns, "description": d}) for k, d in fam.items()])
+    man.to_csv(out("features", "columns.csv"), index=False)
+    return man
