@@ -7,3 +7,4 @@ phase2/cache/
 phase2/logs/*.log
 .pytest_cache/
 phase2/features/large/
+phase3/outputs/logs/*.out

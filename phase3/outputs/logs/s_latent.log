@@ -1,0 +1,17 @@
+s_latent tasks 1600 loss 1.7927 t 5s
+s_latent tasks 3200 loss 1.8017 t 9s
+s_latent tasks 4800 loss 1.7418 t 13s
+s_latent tasks 6400 loss 1.7442 t 17s
+s_latent tasks 8000 loss 1.7297 t 20s
+s_latent tasks 9600 loss 1.7504 t 24s
+s_latent tasks 11200 loss 1.6991 t 28s
+s_latent tasks 12800 loss 1.7321 t 32s
+s_latent tasks 14400 loss 1.7277 t 36s
+s_latent tasks 16000 loss 1.6728 t 39s
+s_latent tasks 17600 loss 1.7954 t 43s
+s_latent tasks 19200 loss 1.8026 t 47s
+s_latent tasks 20800 loss 1.7312 t 51s
+s_latent tasks 22400 loss 1.6339 t 55s
+s_latent tasks 24000 loss 1.5695 t 59s
+s_latent tasks 25600 loss 1.5080 t 63s
+s_latent tasks 27200 loss 1.3342 t 67s

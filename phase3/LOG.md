@@ -1,0 +1,32 @@
+# Phase III log (nanoTabPFN for ARTEMIS TOO)
+
+Running log; newest entries last. Times UTC. Spec: `../nanoTabPFN-plan.md`.
+
+## Resume
+
+```bash
+cd fragmentomics-tis/phase3
+../.venv/bin/python -m p3.cli train <run>          # runs defined in p3/runs.py; checkpoints -> /home/ubuntu/fragmentomics/p3_store/runs/<run>/
+../.venv/bin/python -m p3.cli dev <run> --reps pca50 --ckpts all   # development protocol -> outputs/dev_results.csv
+../.venv/bin/python -m p3.cli full <name>          # 25 saved outer folds -> outputs/full_results.csv, outputs/full_pred/
+../.venv/bin/python -m p3.generic --shards 1600    # generic SCM prior dump (resumable) -> p3_store/generic_scm/
+```
+
+## 2026-12-02
+
+- 23:00 Start. Read plan, Phase I reports. Cloned nanoTabPFN and TFM-Playground to `/home/ubuntu/fragmentomics/data/ext/`.
+- **A1 (pretrained checkpoints):** nanoTabPFN ships no checkpoint (only a 150-row x 5-feature binary prior dump); TFM-Playground
+  has no downloadable nanoTabPFN checkpoint either. Nothing suitable for 7 classes / 50-2,322 features exists, so A1 is
+  reported as not applicable rather than run outside its supported range.
+- **Independent reference pool found:** the ARTEMIS repo's detection cohorts carry the identical 2,322 features:
+  Cristiano detection healthy (215), LUCAS train/test (853), liver-risk (208) = 1,276 specimens, none of them TOO specimens or
+  TOO patients (asserted in `data.reference`). Used *without labels* to estimate covariance / as real backgrounds, so those
+  priors are fold-independent and pretrained once (plan section 8 allows independent reference samples).
+- Quick classical calibration (repeat 0/1 outer, not used for selection): L2-LR C=1 67.7/66.4, shrinkage LDA full 69.9/66.4,
+  whitened PCA-k + LR 64-65 -> Gaussian class-conditional structure is a sensible prior; whitening loses information.
+- Design: nanoTabPFN cell-token architecture with class embedding, pre-LN, fused SDPA (0.83M params default). Synthetic and
+  real tasks share one train-local pipeline (standardize -> PCA-k, scores scaled by the leading component so relative
+  variances are kept). Priors = background (latent / emp / ref) x class signal (dense / sparse / subspace / genomic) x
+  labels (conditional / discriminative); effect-size range calibrated so an LR probe's accuracy spans ~0.25-0.9 (real ~0.65).
+- Perf: cuDNN SDPA re-plans per shape (0.3 s/step); disabled -> 0.066 s/step, ~400 tasks/s at batch 32.
+- Generic SCM dump (nanoTabICL prior, 1,600 shards x 64 tasks, 264 rows, 16-200 features) running on 17 CPU workers.
