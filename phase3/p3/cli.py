@@ -20,8 +20,11 @@ def ckpts(run: str, which: str) -> list[Path]:
 
 
 def append(csv: Path, rows: list[dict]):
+    """Append rows, widening the file's columns when a new kind of row brings new fields."""
     df = pd.DataFrame(rows)
-    df.to_csv(csv, mode="a", header=not csv.exists(), index=False)
+    if csv.exists():
+        df = pd.concat([pd.read_csv(csv), df], ignore_index=True)
+    df.to_csv(csv, index=False)
 
 
 def cmd_dev(a):

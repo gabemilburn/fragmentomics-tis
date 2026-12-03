@@ -30,3 +30,12 @@ cd fragmentomics-tis/phase3
   labels (conditional / discriminative); effect-size range calibrated so an LR probe's accuracy spans ~0.25-0.9 (real ~0.65).
 - Perf: cuDNN SDPA re-plans per shape (0.3 s/step); disabled -> 0.066 s/step, ~400 tasks/s at batch 32.
 - Generic SCM dump (nanoTabICL prior, 1,600 shards x 64 tasks, 264 rows, 16-200 features) running on 17 CPU workers.
+
+## 2026-12-03
+
+- 00:40 Session resumed after a dropped connection (the s_emp run died at 29k tasks; restarted). Done before the drop:
+  generic SCM dump (1,600 shards), `s_latent` and `s_latent_disc` (100k tasks, ~4.5 min each on the H100).
+  Dev (inner, best rep): `s_latent` 66.3% (pca100, 80k), `s_latent_disc` 59.3%; LR reference 65.0% inner / 67.7% outer-0.
+  Training shows a long plateau at chance (loss ~1.79) until ~20-30k tasks, then a sharp drop.
+- Long jobs now run detached (`setsid nohup ./queue.sh ...`) so they survive a disconnect.
+- Queue: s_emp, s_bio, s_ref_disc, s_ref, s_generic (train + dev on pca25/50/100).

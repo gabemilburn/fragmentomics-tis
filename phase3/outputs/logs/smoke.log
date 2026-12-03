@@ -1,0 +1,4 @@
+smoke tasks 1600 loss 1.7927 t 17s
+smoke tasks 3200 loss 1.7984 t 32s
+smoke tasks 4800 loss 1.7368 t 48s
+smoke tasks 6400 loss 1.7357 t 64s

@@ -1,0 +1,56 @@
+{
+ "run": {
+  "name": "smoke",
+  "priors": {
+   "latent": 1.0
+  },
+  "priors_end": null,
+  "prior_overrides": {},
+  "model": {
+   "dim": 128,
+   "heads": 4,
+   "hidden": 256,
+   "layers": 4,
+   "max_classes": 10,
+   "col_norm": true
+  },
+  "task": {},
+  "tasks": 6400,
+  "batch": 32,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "warmup": 100,
+  "seed": 0,
+  "init": null
+ },
+ "params": 832650,
+ "train_seconds": 64.50399255752563,
+ "peak_gpu_gb": 23.710790634155273,
+ "tasks_seen": 6400,
+ "checkpoints": [
+  "/home/ubuntu/fragmentomics/p3_store/runs/smoke/ckpt_0005000.pt",
+  "/home/ubuntu/fragmentomics/p3_store/runs/smoke/ckpt_0006400.pt"
+ ],
+ "curve": [
+  [
+   1600,
+   1.7927386522293092,
+   17.229615688323975
+  ],
+  [
+   3200,
+   1.7984463930130006,
+   31.95103406906128
+  ],
+  [
+   4800,
+   1.736812698841095,
+   47.89531183242798
+  ],
+  [
+   6400,
+   1.735733118057251,
+   64.49236536026001
+  ]
+ ]
+}
