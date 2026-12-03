@@ -89,3 +89,5 @@ cd fragmentomics-tis/phase3
   Paired bootstrap vs Phase I (`outputs/paired_bootstrap.csv`): every PFN / ensemble CI spans zero vs L2 LR and TabPFN;
   specialized vs generic +16.9 [12.8, 21.1]. Figures in `outputs/figures/`. REPORT_PFN.md written.
   LOOCV (`cli full --loo`): F_latent_long 68.6, F_ens5 69.5; F_ens5_lr running.
+- 04:10 LOOCV: F_latent_long 68.6, F_ens5 69.5, F_ens5_lr 71.2 (Phase I LOO: L2 69.0, TabPFN PCA-125 65.5, MLP 72.1).
+  Report finalized. Stopping here: further dev-protocol search would chase noise (seed / selection variance ~2-3 pp).

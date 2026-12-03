@@ -8,6 +8,7 @@ Development protocol (repeat 0): **inner** = mean accuracy over the 15 inner val
 |---|---|---|---|---|---|---|---|---|
 | w_canc | canc | 0.83M | 7.6 | 10,000 | hpca125 | 69.0 ± 1.5 | 0.994 | 67.3 |
 | s_focus | latent | 0.83M | 24.2 | 200,000 | hpca50 | 68.9 ± 1.6 | 1.000 | 67.7 |
+| l_latent_s1 | latent | 0.83M | 32.8 | 160,000 | hpca125 | 68.9 ± 1.5 | 0.990 | 68.6 |
 | l_focus_mix | latent+canc | 0.83M | 57.0 | 160,000 | hpca125 | 68.8 ± 1.7 | 1.016 | 67.7 |
 | w_canc_mix | canc+latent | 0.83M | 7.4 | 60,000 | hpca125 | 68.7 ± 1.7 | 0.988 | 67.3 |
 | l_latent | latent | 0.83M | 40.1 | 500,000 | hpca100 | 68.7 ± 1.9 | 0.988 | 68.6 |
@@ -39,6 +40,7 @@ Development protocol (repeat 0): **inner** = mean accuracy over the 15 inner val
 | F_ens5_lr | 69.3 ± 1.4 | 0.953 | 69.5 |
 | F_focus | 69.1 ± 1.4 | 0.999 | 67.7 |
 | F_latent_long | 68.1 ± 1.8 | 0.985 | 69.0 |
+| R_latent_long_s1 | 67.1 ± 1.6 | 0.995 | 69.0 |
 | F_latent | 66.9 ± 1.6 | 1.004 | 67.7 |
 | bag_lat | 66.5 ± 2.0 | 1.005 | 65.5 |
 | ft_lat_s300_lr0.0001 | 66.0 ± 1.9 | 1.046 | 67.3 |
@@ -57,6 +59,7 @@ Development protocol (repeat 0): **inner** = mean accuracy over the 15 inner val
 | F_ens5 | PFN: l_latent@500k hpca100 + s_focus@200k hpca50 + w_canc@60k hpca125 + w_canc_mix@60k hpca125 + l_focus_mix@500k hpca100 | 69.4 ± 1.3 | 69.2 ± 1.3 | 83.6 ± 1.4 | 69.8 ± 1.5 | 92.0 ± 0.3 | 0.948 | 0.435 |
 | F_latent | PFN: s_latent@100k pca100 | 68.8 ± 1.6 | 67.5 ± 1.5 | 83.2 ± 1.0 | 68.1 ± 1.3 | 92.0 ± 0.4 | 0.955 | 0.441 |
 | F_latent_long | PFN: l_latent@500k hpca100 | 68.8 ± 1.5 | 68.5 ± 1.4 | 83.2 ± 1.0 | 69.4 ± 1.6 | 92.1 ± 0.5 | 0.951 | 0.442 |
+| R_latent_long_s1 | PFN: l_latent_s1@500k hpca100 | 68.7 ± 1.4 | 68.5 ± 1.3 | 82.4 ± 1.1 | 69.1 ± 1.6 | 92.1 ± 0.4 | 0.945 | 0.438 |
 | F_focus | PFN: s_focus@200k hpca50 | 68.5 ± 2.1 | 67.9 ± 2.2 | 83.9 ± 1.1 | 68.8 ± 2.2 | 91.6 ± 0.4 | 0.988 | 0.458 |
 | tabpfn_B1 | reference: TabPFN-3.5 (Phase I config), B1 unreduced | 64.1 ± 1.1 | 63.6 ± 1.3 | 78.6 ± 0.7 | 63.1 ± 1.3 | 89.3 ± 0.4 | 1.100 | 0.515 |
 | F_generic | PFN: s_generic@100k pca25 | 51.9 ± 1.3 | 49.4 ± 1.8 | 73.0 ± 2.1 | 49.3 ± 1.9 | 84.4 ± 1.0 | 1.375 | 0.645 |

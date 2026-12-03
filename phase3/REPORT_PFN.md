@@ -217,7 +217,16 @@ Specialized vs generic prior at equal budget (F_latent − F_generic): **+16.9 [
 
 ## 7. LOOCV (optional)
 
-See `outputs/loo_results.csv`. Filled in at the end of the run (section 10).
+Leave-one-out over all 226 patients (`cli full <name> --loo`; `outputs/loo_results.csv`). Phase I LOOCV, from its
+extension report: L2 B3 69.0, TabPFN-3.5 B3 PCA-125 65.5, MLP 72.1.
+
+| Model | Top-1 | Macro-F1 | Top-2 | Bal. acc. | AUROC | Log loss |
+|---|---|---|---|---|---|---|
+| F_latent_long | 68.6 | 68.3 | 82.3 | 69.2 | 92.3 | 0.945 |
+| F_ens5 | 69.5 | 69.4 | 83.2 | 70.4 | 92.5 | 0.937 |
+| F_ens5 + LR | 71.2 | 70.8 | 86.3 | 71.7 | 92.8 | 0.897 |
+
+LOOCV agrees with repeated CV within ~1 pp. With n = 226, one LOOCV estimate has a binomial SE of ~3 pp.
 
 ## 8. Cost
 
@@ -261,7 +270,3 @@ See `outputs/loo_results.csv`. Filled in at the end of the run (section 10).
   - The safest reading: a tiny, cheaply pretrained, specialized PFN matches the best published-style baselines here (68–70%),
     and the remaining gap to 75% is not closed by priors, architecture, pretraining length or ensembling.
   - An external fragmentomics cohort is the right test of whether any of this generalizes.
-
-## 10. LOOCV results
-
-(added below when the run finishes)
