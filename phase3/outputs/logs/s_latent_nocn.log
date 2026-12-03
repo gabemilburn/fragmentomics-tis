@@ -1,0 +1,4 @@
+s_latent_nocn tasks 1600 loss 1.7934 t 10s
+s_latent_nocn tasks 3200 loss 1.8038 t 18s
+s_latent_nocn tasks 4800 loss 1.7451 t 27s
+s_latent_nocn tasks 6400 loss 1.7460 t 35s

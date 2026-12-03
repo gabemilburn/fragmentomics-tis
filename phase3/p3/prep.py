@@ -28,9 +28,10 @@ def pca(x: torch.Tensor, n_train: int, k: int) -> torch.Tensor:
 
 
 def represent(x: torch.Tensor, n_train: int, k: int | None, groups: list[torch.Tensor] | None = None,
-              group_k: list[int] | None = None) -> torch.Tensor:
-    """standardize -> PCA-k (k=None: unreduced); with groups, PCA per feature group (modality-wise) and concatenate."""
-    x = standardize(x, n_train)
+              group_k: list[int] | None = None, scale: bool = True) -> torch.Tensor:
+    """standardize (scale=False: inputs are already on a fixed scale) -> PCA-k (k=None: unreduced); with groups,
+    PCA per feature group (modality-wise) and concatenate."""
+    x = standardize(x, n_train) if scale else x - x[:, :n_train].mean(1, keepdim=True)
     if groups is not None:
         return torch.cat([pca(x[..., g], n_train, gk) for g, gk in zip(groups, group_k)], -1)
     return x if k is None else pca(x, n_train, k)

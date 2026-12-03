@@ -78,12 +78,63 @@ class PFN(nn.Module):
             h = block(h, n_train)
         return self.dec(self.norm(h[:, n_train:, -1]))[..., :n_classes]
 
-    @classmethod
-    def load(cls, path, device="cuda") -> "PFN":
-        ck = torch.load(path, map_location=device, weights_only=True)
-        model = cls(**ck["config"]).to(device)
-        model.load_state_dict(ck["state"])
-        return model.eval()
-
     def save(self, path, **meta):
         torch.save({"config": self.config, "state": self.state_dict(), **meta}, path)
+
+
+class RowBlock(nn.Module):
+    def __init__(self, dim: int, heads: int, hidden: int):
+        super().__init__()
+        self.norms = nn.ModuleList(nn.LayerNorm(dim) for _ in range(2))
+        self.attn = Attention(dim, heads)
+        self.mlp = nn.Sequential(nn.Linear(dim, hidden), nn.GELU(), nn.Linear(hidden, dim))
+
+    def forward(self, h: torch.Tensor, n_train: int) -> torch.Tensor:  # h: (B, rows, dim)
+        a = self.norms[0](h)
+        h = h + self.attn(a, a[:, :n_train])
+        return h + self.mlp(self.norms[1](h))
+
+
+class RowPFN(nn.Module):
+    """Patient-level tokens (TabPFN v1 style): one token per row from its first k_max ordered principal-component
+    scores (zero-padded), plus a class embedding on labelled rows; every row attends to the labelled rows only.
+    Relies on the PCA representation: columns are ordered by variance and carry their relative scale."""
+
+    def __init__(self, dim: int = 256, heads: int = 8, hidden: int = 512, layers: int = 6, max_classes: int = 10,
+                 k_max: int = 128):
+        super().__init__()
+        self.config = dict(arch="row", dim=dim, heads=heads, hidden=hidden, layers=layers, max_classes=max_classes,
+                           k_max=k_max)
+        self.max_classes, self.k_max = max_classes, k_max
+        self.x_enc = nn.Sequential(nn.Linear(k_max, hidden), nn.GELU(), nn.Linear(hidden, dim))
+        self.y_enc = nn.Embedding(max_classes + 1, dim)
+        self.blocks = nn.ModuleList(RowBlock(dim, heads, hidden) for _ in range(layers))
+        self.norm = nn.LayerNorm(dim)
+        self.dec = nn.Sequential(nn.Linear(dim, hidden), nn.GELU(), nn.Linear(hidden, max_classes))
+
+    def forward(self, x: torch.Tensor, y_train: torch.Tensor, n_classes: int) -> torch.Tensor:
+        n_train = y_train.shape[1]
+        x = F.pad(x[..., : self.k_max].clamp(-50, 50), (0, max(0, self.k_max - x.shape[-1])))
+        y = torch.full(x.shape[:2], self.max_classes, device=x.device, dtype=torch.long)
+        y[:, :n_train] = y_train
+        h = self.x_enc(x) + self.y_enc(y)
+        for block in self.blocks:
+            h = block(h, n_train)
+        return self.dec(self.norm(h[:, n_train:]))[..., :n_classes]
+
+    save = PFN.save
+
+
+ARCHS = {"cell": PFN, "row": RowPFN}
+
+
+def build(config: dict) -> nn.Module:
+    config = dict(config)
+    return ARCHS[config.pop("arch", "cell")](**config)
+
+
+def load(path, device="cuda") -> nn.Module:
+    ck = torch.load(path, map_location=device, weights_only=True)
+    model = build(ck["config"]).to(device)
+    model.load_state_dict(ck["state"])
+    return model.eval()

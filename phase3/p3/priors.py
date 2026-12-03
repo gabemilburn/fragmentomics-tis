@@ -34,7 +34,7 @@ def rms_normalize(m: torch.Tensor) -> torch.Tensor:
 class Reference:
     """Statistics of the standardized independent reference pool (n ~ 1,480 specimens x 2,322 features)."""
 
-    def __init__(self, dev, n_axes: int = 256):
+    def __init__(self, dev, n_axes: int = 256, n_cancer_axes: int = 64):
         x, meta = data.reference("B3")
         x = torch.tensor(x, device=dev, dtype=torch.float64)
         x = (x - x.mean(0)) / x.std(0).clamp_min(1e-6)
@@ -45,6 +45,11 @@ class Reference:
         self.resid_sd = (x - (u[:, :n_axes] * s[:n_axes]) @ vt[:n_axes]).std(0).float()
         self.modality = data.modality("B3")
         self.cohort = meta.cohort.to_numpy()
+        # cancer deviation subspace: reference cancers (LUCAS lung, liver-risk) minus the healthy mean
+        healthy = torch.tensor((meta.type == "healthy").to_numpy(), device=dev)
+        dev_c = x[~healthy] - x[healthy].mean(0)
+        _, sc, vc = torch.linalg.svd(dev_c, full_matrices=False)
+        self.cancer_axes = (vc[:n_cancer_axes].T * (sc[:n_cancer_axes] / sc[0])).float().contiguous()  # (P, q), scaled
 
 
 @dataclass
@@ -119,6 +124,9 @@ class Prior:
             return (torch.randn(B, C, q, generator=g, device=dev) * w) @ basis.transpose(1, 2)
         if kind == "genomic":
             return self.genomic(B, C, cols, g)
+        if kind == "cancer":  # random combinations of real cancer-vs-healthy deviation axes (singular-value weighted)
+            A = self.ref.cancer_axes[cols]
+            return torch.randn(B, C, A.shape[1], generator=g, device=dev) @ A.T
         raise ValueError(kind)
 
     def genomic(self, B, C, cols, g):

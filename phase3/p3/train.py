@@ -14,7 +14,7 @@ import torch
 import torch.nn.functional as F
 
 from . import data
-from .model import PFN
+from .model import build, load
 from .priors import Reference
 from .registry import GENERIC, PRIORS
 from .tasks import DumpSource, Mixture, SyntheticSource, TaskConfig, make_batch
@@ -61,7 +61,7 @@ def train(run: Run, dev="cuda", mem_frac=0.5) -> dict:
     torch.cuda.set_per_process_memory_fraction(mem_frac)  # leave room for concurrent evaluation jobs
     torch.manual_seed(run.seed)
     run.dir.mkdir(parents=True, exist_ok=True)
-    model = PFN(**run.model).to(dev) if run.init is None else PFN.load(run.init, dev).train()
+    model = build(run.model).to(dev) if run.init is None else load(run.init, dev).train()
     n_params = sum(p.numel() for p in model.parameters())
     opt = torch.optim.AdamW(model.parameters(), lr=run.lr, weight_decay=run.weight_decay, betas=(0.9, 0.95))
     steps = run.tasks // run.batch

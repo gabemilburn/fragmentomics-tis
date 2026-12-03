@@ -49,3 +49,11 @@ cd fragmentomics-tis/phase3
   (whitening hurt LR earlier). Added `scale_emb` (log column-scale embedding); screening `s_latent_nocn` and `s_latent_se`.
 - Round 2 queued: `l_latent` (500k tasks), `l_latent_wide` (dim 192, 6 layers, 500k).
 - Concurrent jobs: training now caps itself at 50% of GPU memory.
+- 01:30 More screening (dev inner): `s_ref` 65.8, `s_ref_disc` 33.0 (discriminative labels on real backgrounds fail),
+  **`s_generic` 50.6** (generic SCM prior at the same 100k budget: specialization is worth ~+16 pp).
+  `s_latent`@80k on other representations: B3 modality-wise PCA 63.7, B1 mPCA 60.4, B1 PCA-50 60.8; healthy-referenced
+  z-scores (independent healthy reference cohort, n = 984) + PCA (`hpca<k>`): hpca50 66.8, hpca100 66.5. LR on healthy z
+  65.3-66.5 (C 0.01-1). Shrinkage LDA 64.6 (overconfident: log loss 4.2). 32 label permutations 67.1 vs 16: 66.3;
+  PC sign-flip TTA 66.3 (no gain). Blends with B1/mPCA PFNs + LR: 67.0-67.1. Everything lands at 66-67 inner.
+- New: `cancer` signal kind / `canc` prior (class signals in the span of reference-cancer minus healthy-mean deviations),
+  `RowPFN` (patient-level tokens, 3.5M params) and `s_row`.

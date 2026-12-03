@@ -51,3 +51,12 @@ s_ref_disc tasks 80000 loss 1.5137 t 421s
 s_ref_disc tasks 81600 loss 1.4332 t 437s
 s_ref_disc tasks 83200 loss 1.4649 t 451s
 s_ref_disc tasks 84800 loss 1.5105 t 461s
+s_ref_disc tasks 86400 loss 1.5158 t 472s
+s_ref_disc tasks 88000 loss 1.5212 t 485s
+s_ref_disc tasks 89600 loss 1.5334 t 496s
+s_ref_disc tasks 91200 loss 1.4339 t 508s
+s_ref_disc tasks 92800 loss 1.5424 t 520s
+s_ref_disc tasks 94400 loss 1.4219 t 532s
+s_ref_disc tasks 96000 loss 1.4447 t 543s
+s_ref_disc tasks 97600 loss 1.4755 t 555s
+s_ref_disc tasks 99200 loss 1.4982 t 567s

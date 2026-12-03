@@ -5,12 +5,14 @@ from .train import Run
 RUNS = {r.name: r for r in [
     Run("smoke", {"latent": 1.0}, tasks=6_400),
     # Experiment B screening: one prior family each, 100k tasks, default 0.83M-parameter model
-    *[Run(f"s_{p}", {p: 1.0}) for p in ("latent", "latent_disc", "emp", "bio", "ref_disc", "ref")],
+    *[Run(f"s_{p}", {p: 1.0}) for p in ("latent", "latent_disc", "emp", "bio", "ref_disc", "ref", "canc")],
     # A2: generic SCM prior, same budget
     Run("s_generic", {"generic": 1.0}),
     # Column scale: no per-column standardization, or standardization plus a log-scale embedding
     Run("s_latent_nocn", {"latent": 1.0}, model=dict(dim=128, heads=4, hidden=256, layers=4, max_classes=10, col_norm=False)),
     Run("s_latent_se", {"latent": 1.0}, model=dict(dim=128, heads=4, hidden=256, layers=4, max_classes=10, scale_emb=True)),
+    # Patient-level (row) tokens: 3.5M params, far cheaper per task than cell tokens
+    Run("s_row", {"latent": 1.0}, model=dict(arch="row"), tasks=300_000, batch=64, lr=5e-4, warmup=200),
     # Round 2: longer pretraining and a wider/deeper model on the best screening prior
     Run("l_latent", {"latent": 1.0}, tasks=500_000),
     Run("l_latent_wide", {"latent": 1.0}, tasks=500_000,

@@ -18,7 +18,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from . import data
-from .model import PFN
+from .model import load
 from .p1metrics import scores
 from .prep import represent
 
@@ -32,31 +32,37 @@ def parse_rep(rep: str) -> tuple[str, str]:
 
 def inputs(rep: str, tr: np.ndarray, te: np.ndarray, dev="cuda", cols: np.ndarray | None = None) -> torch.Tensor:
     """Train-local representation of the stacked [train; test] rows: 'pca<k>', 'mpca' (modality-wise) or 'raw',
-    optionally on a subset of the raw feature columns."""
+    optionally on a subset of the raw feature columns. An 'h' prefix (e.g. 'hpca100') scales features by the
+    independent healthy reference cohort (z-scores against healthy cfDNA) instead of training-fold SDs."""
     fs, kind = parse_rep(rep)
     X, _, _ = data.artemis(fs)
+    healthy = kind.startswith("h")
+    if healthy:
+        mu, sd = data.healthy_scale(fs)
+        X, kind = (X - mu) / sd, kind[1:]
     cols = np.arange(X.shape[1]) if cols is None else cols
-    x = torch.tensor(X[np.r_[tr, te]][:, cols], device=dev)[None]
+    x = torch.tensor(X[np.r_[tr, te]][:, cols], device=dev, dtype=torch.float32)[None]
     if kind == "mpca":
         mod = data.modality(fs)[cols]
         groups = [torch.tensor(np.flatnonzero(mod == m), device=dev) for m in data.MODALITIES if (mod == m).any()]
         ks = [data.MODALITY_PCS[m] for m in data.MODALITIES if (mod == m).any()]
-        return represent(x, len(tr), None, groups, ks)
-    return represent(x, len(tr), None if kind == "raw" else int(kind[3:]))
+        return represent(x, len(tr), None, groups, ks, scale=not healthy)
+    return represent(x, len(tr), None if kind == "raw" else int(kind[3:]), scale=not healthy)
 
 
 @cache
-def _model(path: str, dev="cuda") -> PFN:
-    return PFN.load(path, dev)
+def _model(path: str, dev="cuda") -> torch.nn.Module:
+    return load(path, dev)
 
 
 class PFNPredictor:
-    """Averages class probabilities over n_perm random relabelings of the classes (the first is the identity) and,
-    with bags > 0, over random subsets of a fraction bag_frac of the raw feature columns (fixed per predictor)."""
+    """Averages class probabilities over n_perm random relabelings of the classes (the first is the identity), with
+    flip=True also over random sign flips of the (sign-arbitrary) principal components, and with bags > 0 over random
+    subsets of a fraction bag_frac of the raw feature columns (fixed per predictor)."""
 
-    def __init__(self, ckpt, rep="pca50", n_perm=16, bags=0, bag_frac=0.7, seed=0, dev="cuda"):
-        self.model = _model(str(ckpt), dev) if not isinstance(ckpt, PFN) else ckpt
-        self.rep, self.dev = rep, dev
+    def __init__(self, ckpt, rep="pca50", n_perm=16, bags=0, bag_frac=0.7, flip=False, seed=0, dev="cuda"):
+        self.model = _model(str(ckpt), dev) if not isinstance(ckpt, torch.nn.Module) else ckpt
+        self.rep, self.dev, self.flip, self.seed = rep, dev, flip, seed
         g = torch.Generator().manual_seed(seed)
         self.perms = torch.stack([torch.arange(K)] + [torch.randperm(K, generator=g) for _ in range(n_perm - 1)]).to(dev)
         P = data.artemis(parse_rep(rep)[0])[0].shape[1]
@@ -71,8 +77,13 @@ class PFNPredictor:
         _, y, _ = data.artemis()
         n, n_te = len(self.perms), x.shape[1] - len(tr)
         y_tr = self.perms[:, torch.tensor(y[tr], device=self.dev)]
+        x = x.expand(n, -1, -1)
+        if self.flip:
+            g = torch.Generator(device=self.dev).manual_seed(self.seed)
+            signs = torch.randint(2, (n, 1, x.shape[-1]), generator=g, device=self.dev) * 2 - 1
+            x = x * signs.clone().index_fill_(0, torch.tensor([0], device=self.dev), 1)
         with torch.autocast("cuda", dtype=torch.bfloat16):
-            logits = self.model(x.expand(n, -1, -1), y_tr, K)
+            logits = self.model(x, y_tr, K)
         p = torch.softmax(logits.float(), -1).gather(2, self.perms[:, None, :].expand(-1, n_te, -1))
         return p.mean(0).cpu().numpy()
 

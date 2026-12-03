@@ -16,5 +16,8 @@ PRIORS = {
     "ref_disc": PriorConfig(background="ref", labels="discriminative"),
     # B4/B2 hybrid: real reference background + all signal types
     "ref": PriorConfig(background="ref", signals=ALL_SIGNALS),
+    # B7: real reference background; class signals in the span of reference cancer-vs-healthy deviations (+ sparse),
+    # shared tumour component in the same span
+    "canc": PriorConfig(background="ref", signals=("cancer", "sparse"), shared=0.8, amp_sd=(0.3, 1.5)),
 }
 GENERIC = "generic"  # nanoTabICL SCM dump (p3.generic)

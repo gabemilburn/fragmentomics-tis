@@ -69,6 +69,14 @@ def reference(feature_set: str = "B3") -> tuple[np.ndarray, pd.DataFrame]:
 
 
 @cache
+def healthy_scale(feature_set: str = "B3") -> tuple[np.ndarray, np.ndarray]:
+    """Per-feature mean and SD of the independent healthy reference specimens (n = 984)."""
+    x, meta = reference(feature_set)
+    h = x[(meta.type == "healthy").to_numpy()]
+    return h.mean(0), h.std(0) + 1e-6
+
+
+@cache
 def outer_manifest() -> pd.DataFrame:
     return pd.read_csv(PHASE1 / "outputs/manifests/outer_splits.csv")
 
