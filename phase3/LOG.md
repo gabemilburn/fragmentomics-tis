@@ -75,3 +75,11 @@ cd fragmentomics-tis/phase3
   hpca100 67.5/62.6/68.5 at 100k; seed 1 left the chance-level plateau late (loss < 1.5 at 62k vs 30-40k tasks).
   Single-seed differences of 1-3 pp between priors at 100k are therefore not meaningful.
 - Warm starts: `w_canc` / `w_canc_mix` continue `l_latent`@500k on canc (/ canc+latent) for 60k tasks at lr 3e-4.
+- 03:20 `l_focus_mix` (500k): hpca100 68.2 (68.8 at 160k). `w_canc` 60k: 67.7-69.0 across checkpoints, `w_canc_mix` 68.7.
+  `s_canc_s3` 62.6 (seeds now 68.1 / 62.6 / 68.5 / 62.6: bimodal). Warm-starting from `l_latent` removes that mode.
+- **Finalists frozen** (`runs.FINAL`; rule in the code comment) and run once on the 25 saved outer folds (`full_queue.sh`):
+  F_generic 51.9, F_latent 68.8, F_latent_long 68.8, F_focus 68.5, **F_ens5 69.4**, **F_ens5_lr 70.5** (top-1, mean over
+  5 repeats). Phase I on the same partitions: L2 68.3, TabPFN-3.5 PCA-125 69.3. The +1-2 pp dev advantage of
+  healthy-referenced PCA does not reproduce on the full protocol (F_latent_long 68.8 = F_latent 68.8).
+- Finalist checkpoints copied to `checkpoints/` (committed, 23 MB). Next: TabPFN-3.5 B1 (unreduced) as an external ensemble
+  member (Phase I's most complementary model), report.
