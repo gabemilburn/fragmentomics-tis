@@ -98,6 +98,23 @@ def fig_bars(run_names, name, title):
     fig.savefig(FIG / f"{name}.png", dpi=150)
 
 
+def fig_rep_compare(run_names, name="representation"):
+    """Best dev inner accuracy per run on fold-standardized PCA ('pca*') vs healthy-referenced PCA ('hpca*')."""
+    d = dev()
+    d = d[d.run.isin(run_names) & d.rep.str.match(r"^h?pca\d+$")]
+    best = d.assign(kind=np.where(d.rep.str.startswith("h"), "healthy-referenced PCA", "fold-standardized PCA")) \
+        .groupby(["run", "kind"]).inner_acc.max().unstack()
+    best = best.dropna().reindex([r for r in run_names if r in best.dropna().index])
+    fig, ax = plt.subplots(figsize=(6.5, 0.4 * len(best) + 1.2))
+    y = np.arange(len(best))
+    for j, (col, c) in enumerate(zip(best.columns, ["#4C72B0", "#DD8452"])):
+        ax.barh(y + 0.4 * j - 0.2, 100 * best[col], height=0.4, color=c, label=col)
+    ax.set(yticks=y, yticklabels=best.index, xlim=(55, 72), xlabel="dev inner accuracy (%), best checkpoint x k")
+    ax.legend(fontsize=7, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False)
+    fig.tight_layout()
+    fig.savefig(FIG / f"{name}.png", dpi=150)
+
+
 def fig_cost(name="cost_vs_accuracy"):
     d, rr = dev(), runs()
     best = d.sort_values("inner_acc").drop_duplicates("run", keep="last").merge(rr, on="run")

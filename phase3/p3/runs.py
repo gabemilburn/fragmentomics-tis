@@ -1,4 +1,5 @@
 """Experiment registry: every pretraining run and every evaluated predictor/ensemble, by name."""
+from . import data
 from .evaluate import Ensemble, LRPredictor, PFNPredictor, TabPFNPredictor
 from .train import Run
 
@@ -29,6 +30,9 @@ RUNS = {r.name: r for r in [
     # focused task distribution on the two best prior families, long run
     Run("l_focus_mix", {"latent": 0.5, "canc": 0.5}, prior_overrides={"latent": {"effect": (0.3, 0.9)}},
         task=dict(n_train=(110, 190), classes=(7, 7), p_max_classes=1.0), tasks=500_000),
+    # continued pretraining from l_latent@500k on the cancer-deviation prior (skips the initial plateau)
+    Run("w_canc", {"canc": 1.0}, tasks=60_000, lr=3e-4, init=str(data.STORE / "runs/l_latent/ckpt_0500000.pt")),
+    Run("w_canc_mix", {"canc": 0.5, "latent": 0.5}, tasks=60_000, lr=3e-4, init=str(data.STORE / "runs/l_latent/ckpt_0500000.pt")),
     # Round 2: longer pretraining and a wider/deeper model on the best screening prior
     Run("l_latent", {"latent": 1.0}, tasks=500_000),
     Run("l_latent_wide", {"latent": 1.0}, tasks=500_000,
@@ -37,7 +41,6 @@ RUNS = {r.name: r for r in [
 
 
 def _pfn(run, tasks, rep, **kw):
-    from . import data
     return PFNPredictor(data.STORE / "runs" / run / f"ckpt_{tasks:07d}.pt", rep, **kw)
 
 
@@ -56,3 +59,22 @@ ENSEMBLES = {
        for s, lr, p in [(300, 1e-4, "latent"), (300, 3e-5, "latent"), (300, 1e-4, None), (1000, 3e-5, "latent")]},
     "bag_lat": lambda: (_pfn("s_latent", 80_000, "pca100", bags=16), {"kind": "s_latent@80k pca100, 16 feature bags x0.7"}),
 }
+
+
+def _pfn_ensemble(members, lr=False):
+    """Equal-weight average of PFN members (run, tasks, rep), each with 32 label permutations; optionally + L2 LR."""
+    preds = [_pfn(r, t, rep, n_perm=32) for r, t, rep in members] + ([LRPredictor()] if lr else [])
+    kind = "PFN" + ("+LR" if lr else "") + ": " + " + ".join(f"{r}@{t // 1000}k {rep}" for r, t, rep in members)
+    return Ensemble(preds), {"kind": kind}
+
+
+# Finalists for the full repeated-CV protocol, fixed from development (inner) results only.
+FINAL = {
+    "F_generic": [("s_generic", 100_000, "pca25")],         # A2 generic-prior baseline
+    "F_latent": [("s_latent", 100_000, "pca100")],          # first specialized prior, same budget, standard PCA
+    "F_latent_long": [("l_latent", 500_000, "hpca100")],
+    "F_focus": [("s_focus", 200_000, "hpca50")],
+    "F_canc": [("s_canc", 100_000, "hpca100")],
+    "F_ens3": [("l_latent", 500_000, "hpca100"), ("s_focus", 200_000, "hpca50"), ("s_canc", 100_000, "hpca100")],
+}
+ENSEMBLES |= {name: (lambda m=m: _pfn_ensemble(m)) for name, m in FINAL.items()}

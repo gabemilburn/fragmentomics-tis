@@ -70,3 +70,8 @@ cd fragmentomics-tis/phase3
   Equal-weight PFN ensemble l_latent(hpca100) + s_focus(hpca50) + s_canc(hpca100): **70.0** inner (68.6 outer-0);
   adding LR: 68.7. Queued `l_focus_mix` (latent+canc, focused tasks, 500k), `l_canc` (300k), `s_canc_s{1,2,3}`.
 - Lesson: never run 4 trainings at once (OOM); `pkill -f` patterns also match the invoking shell.
+- 02:50 `l_canc` (300k): hpca100 64.6 @40k, **68.6 @80k**, 66.2 @160k, 65.5 @300k - the real-background prior overfits
+  with longer pretraining, unlike the synthetic latent prior. **Seed variance is large**: `s_canc` seeds 0/1/2 give
+  hpca100 67.5/62.6/68.5 at 100k; seed 1 left the chance-level plateau late (loss < 1.5 at 62k vs 30-40k tasks).
+  Single-seed differences of 1-3 pp between priors at 100k are therefore not meaningful.
+- Warm starts: `w_canc` / `w_canc_mix` continue `l_latent`@500k on canc (/ canc+latent) for 60k tasks at lr 3e-4.
