@@ -2,6 +2,7 @@
 import json
 
 import matplotlib
+import matplotlib.ticker
 import numpy as np
 import pandas as pd
 
@@ -93,7 +94,7 @@ def fig_bars(run_names, name, title):
     best = best.reindex([r for r in run_names if r in best.index])
     fig, ax = plt.subplots(figsize=(6.5, 0.35 * len(best) + 1.2))
     ax.barh(best.index, 100 * best.inner_acc, xerr=100 * best.inner_acc_se, color="#4C72B0")
-    ax.set(xlabel="dev inner accuracy (%), best checkpoint x rep", title=title, xlim=(40, 75))
+    ax.set(xlabel="dev inner accuracy (%), best checkpoint x rep", title=title, xlim=(25, 75))
     fig.tight_layout()
     fig.savefig(FIG / f"{name}.png", dpi=150)
 
@@ -118,12 +119,18 @@ def fig_rep_compare(run_names, name="representation"):
 def fig_cost(name="cost_vs_accuracy"):
     d, rr = dev(), runs()
     best = d.sort_values("inner_acc").drop_duplicates("run", keep="last").merge(rr, on="run")
-    fig, ax = plt.subplots(figsize=(6, 4))
-    sc = ax.scatter(best.train_min, 100 * best.inner_acc, c=np.log10(best.params), cmap="viridis")
+    fig, ax = plt.subplots(figsize=(6.5, 4.2))
+    for big, c, lab in [(False, "#4C72B0", "cell tokens, 0.83M params"), (True, "#DD8452", "row tokens, 3.5M params")]:
+        s = best[(best.params > 2e6) == big]
+        ax.scatter(s.train_min, 100 * s.inner_acc, color=c, label=lab)
     for _, r in best.iterrows():
-        ax.annotate(r.run, (r.train_min, 100 * r.inner_acc), fontsize=6)
-    fig.colorbar(sc, label="log10 parameters")
-    ax.set(xscale="log", xlabel="pretraining GPU minutes", ylabel="dev inner accuracy (%)")
+        ax.annotate(r.run, (r.train_min, 100 * r.inner_acc), fontsize=6, xytext=(3, 2), textcoords="offset points")
+    ax.set_xscale("log")
+    ax.set_xticks([3, 10, 30, 60])
+    ax.xaxis.set_major_formatter(matplotlib.ticker.ScalarFormatter())
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.set(xlabel="pretraining wall-clock minutes (H100, often shared by 2-3 runs)", ylabel="dev inner accuracy (%)")
+    ax.legend(fontsize=7, loc="lower right")
     fig.tight_layout()
     fig.savefig(FIG / f"{name}.png", dpi=150)
 

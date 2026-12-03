@@ -1,0 +1,16 @@
+model,versus,diff,lo,hi
+F_generic,Phase I L2 LR (B3),-16.5,-21.1,-11.9
+F_latent,Phase I L2 LR (B3),0.4,-2.4,3.5
+F_latent_long,Phase I L2 LR (B3),0.4,-3.5,4.5
+F_focus,Phase I L2 LR (B3),0.2,-3.5,4.2
+F_ens5,Phase I L2 LR (B3),1.1,-2.6,4.9
+F_ens5_lr,Phase I L2 LR (B3),2.2,-1.0,5.7
+F_generic,Phase I TabPFN-3.5 (B3 PCA-125),-17.4,-22.0,-12.8
+F_latent,Phase I TabPFN-3.5 (B3 PCA-125),-0.5,-3.5,2.4
+F_latent_long,Phase I TabPFN-3.5 (B3 PCA-125),-0.5,-3.6,2.7
+F_focus,Phase I TabPFN-3.5 (B3 PCA-125),-0.8,-3.6,2.0
+F_ens5,Phase I TabPFN-3.5 (B3 PCA-125),0.1,-2.8,3.0
+F_ens5_lr,Phase I TabPFN-3.5 (B3 PCA-125),1.2,-1.4,3.8
+F_latent,F_generic,16.9,12.8,21.1
+F_ens5_lr,F_ens5,1.2,-0.0,2.4
+F_ens5,F_latent_long,0.6,-0.9,2.1

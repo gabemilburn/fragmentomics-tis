@@ -101,18 +101,17 @@ class LRPredictor:
 
 
 class TabPFNPredictor:
-    """Reference: the Phase I TabPFN-3.5 configuration (model version, checkpoint, n_estimators) on
-    standardize -> PCA-k (k capped at n_train - 1, as for the PFN) or on unreduced features (k=None), fitted per partition."""
+    """Reference: Phase I's TabPFN-3.5 pipeline (p1.models.build: VarianceThreshold [-> StandardScaler -> PCA-k] ->
+    TabPFN, pinned checkpoint and n_estimators), fitted per partition; k is capped at n_train - 1; k=None: unreduced."""
 
     def __init__(self, k=125, fs="B3", seed=0):
         self.k, self.fs, self.seed = k, fs, seed
 
     def __call__(self, tr, te):
-        from p1.models import _tabpfn
-        from sklearn.decomposition import PCA
+        from p1.models import build
         X, y, _ = data.artemis(self.fs)
-        steps = [StandardScaler()] + ([PCA(min(self.k, len(tr) - 1), svd_solver="full")] if self.k else [])
-        return make_pipeline(*steps, _tabpfn(self.seed)).fit(X[tr], y[tr]).predict_proba(X[te])
+        k = None if self.k is None else min(self.k, len(tr) - 1)
+        return build("tabpfn", {}, self.seed, k, fset=self.fs).fit(X[tr], y[tr]).predict_proba(X[te])
 
 
 class Ensemble:
