@@ -17,6 +17,7 @@ class TaskConfig:
     classes: tuple = (3, 7)
     p_max_classes: float = 0.6          # P(C = classes[1])
     pca_k: tuple = (16, 25, 32, 50, 64, 100, 125)  # None in the tuple means unreduced
+    scale: bool = True  # per-feature standardization before PCA; False for fixed-scale inputs (healthy z, 'hpca')
 
 
 @dataclass
@@ -45,7 +46,7 @@ def finish(x, y, C, tc: TaskConfig, g) -> Batch:
     n_train = R - tc.n_test
     x, y = front_load(x, y, 2, g)
     k = tc.pca_k[int(torch.randint(len(tc.pca_k), (1,), generator=g, device=dev))]
-    x = represent(x, n_train, k)
+    x = represent(x, n_train, k, scale=tc.scale)
     perm = torch.rand(B, C, generator=g, device=dev).argsort(1)
     y = perm.gather(1, y)
     return Batch(x, y[:, :n_train], y[:, n_train:], C)

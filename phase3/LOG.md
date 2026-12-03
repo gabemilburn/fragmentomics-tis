@@ -57,3 +57,10 @@ cd fragmentomics-tis/phase3
   PC sign-flip TTA 66.3 (no gain). Blends with B1/mPCA PFNs + LR: 67.0-67.1. Everything lands at 66-67 inner.
 - New: `cancer` signal kind / `canc` prior (class signals in the span of reference-cancer minus healthy-mean deviations),
   `RowPFN` (patient-level tokens, 3.5M params) and `s_row`.
+- 02:00 Results (dev inner): `l_latent` 500k: 67.5 (pca125); 100k -> 500k tasks is worth only ~+1 pp while synthetic loss
+  keeps falling (0.60 -> 0.52), so capacity/compute is not the bottleneck; `l_latent_wide` (dim 192, 6 layers) was stopped.
+  `s_latent_se` 66.3, `s_latent_nocn` 66.8 (column scale handling does not matter), `m_hybrid` 65.6, `s_row` (patient
+  tokens) 57.7. TabPFN-3.5 (Phase I config) on the same dev protocol: PCA-50 64.4, PCA-125 62.7 (outer-0 69.5 / 69.0).
+- **`s_canc` + healthy-referenced PCA: 68.1 (hpca100 @80k), 67.1-68.1 across checkpoints and k** - best single model so
+  far. Blend with `l_latent`@500k pca125: 68.8. Queued `s_canc_h` (pretraining tasks on the same fixed healthy scale)
+  and `l_canc` (300k), plus `s_focus` (7 classes, calibrated effect sizes), `c_gen2lat`, `m_lat_gen`.

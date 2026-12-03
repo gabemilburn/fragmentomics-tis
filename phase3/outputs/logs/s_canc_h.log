@@ -1,0 +1,7 @@
+s_canc_h tasks 1600 loss 1.7922 t 13s
+s_canc_h tasks 3200 loss 1.7964 t 25s
+s_canc_h tasks 4800 loss 1.7454 t 37s
+s_canc_h tasks 6400 loss 1.7444 t 48s
+s_canc_h tasks 8000 loss 1.7313 t 62s
+s_canc_h tasks 9600 loss 1.7498 t 76s
+s_canc_h tasks 11200 loss 1.6998 t 88s

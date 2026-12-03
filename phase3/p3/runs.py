@@ -21,6 +21,9 @@ RUNS = {r.name: r for r in [
     # (LR probe ~0.45-0.75 vs ~0.65 on ARTEMIS)
     Run("s_focus", {"latent": 1.0}, prior_overrides={"latent": {"effect": (0.3, 0.9)}},
         task=dict(n_train=(110, 190), classes=(7, 7), p_max_classes=1.0), tasks=200_000),
+    # canc with healthy-referenced scaling in pretraining too (no per-task standardization; centre-only before PCA)
+    Run("s_canc_h", {"canc": 1.0}, prior_overrides={"canc": {"task_std": False}}, task=dict(scale=False)),
+    Run("l_canc", {"canc": 1.0}, tasks=300_000),
     # Round 2: longer pretraining and a wider/deeper model on the best screening prior
     Run("l_latent", {"latent": 1.0}, tasks=500_000),
     Run("l_latent_wide", {"latent": 1.0}, tasks=500_000,

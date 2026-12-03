@@ -65,6 +65,8 @@ class PriorConfig:
     label_noise: tuple = (0.0, 0.1)
     feature_frac: tuple = (0.3, 1.0)      # random column subset (emp/ref backgrounds)
     latent_p: tuple = (200, 2322)         # raw dimension (latent background)
+    task_std: bool = True                 # standardize the background within each task; False keeps the reference
+                                          # pool's fixed per-feature scale (pairs with TaskConfig.scale=False / 'hpca')
     extra: dict = field(default_factory=dict)
 
 
@@ -210,7 +212,8 @@ class Prior:
     def sample(self, B: int, R: int, C: int, g: torch.Generator):
         c, dev = self.cfg, self.dev
         x, basis, cols = getattr(self, "bg_" + c.background)(B, R, g)
-        x = (x - x.mean(1, keepdim=True)) / x.std(1, keepdim=True).clamp_min(1e-6)
+        if c.task_std:
+            x = (x - x.mean(1, keepdim=True)) / x.std(1, keepdim=True).clamp_min(1e-6)
         P = x.shape[-1]
         if c.labels == "discriminative":
             y = self.discriminative_labels(x, basis, C, g)

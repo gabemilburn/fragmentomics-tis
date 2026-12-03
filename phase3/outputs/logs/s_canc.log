@@ -46,3 +46,17 @@ s_canc tasks 72000 loss 0.9451 t 311s
 s_canc tasks 73600 loss 0.9578 t 318s
 s_canc tasks 75200 loss 1.0045 t 324s
 s_canc tasks 76800 loss 0.9687 t 334s
+s_canc tasks 78400 loss 0.9292 t 345s
+s_canc tasks 80000 loss 0.9649 t 357s
+s_canc tasks 81600 loss 0.9227 t 369s
+s_canc tasks 83200 loss 0.9788 t 381s
+s_canc tasks 84800 loss 0.9890 t 391s
+s_canc tasks 86400 loss 0.9309 t 401s
+s_canc tasks 88000 loss 0.9650 t 413s
+s_canc tasks 89600 loss 0.9414 t 424s
+s_canc tasks 91200 loss 0.8867 t 436s
+s_canc tasks 92800 loss 0.9158 t 448s
+s_canc tasks 94400 loss 0.9147 t 460s
+s_canc tasks 96000 loss 0.9029 t 470s
+s_canc tasks 97600 loss 0.9067 t 482s
+s_canc tasks 99200 loss 0.9502 t 493s
