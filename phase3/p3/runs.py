@@ -82,5 +82,7 @@ FINAL = {
     "F_focus": ([("s_focus", 200_000, "hpca50")], False),       # best single final checkpoint on dev
     "F_ens5": (_ENS, False),
     "F_ens5_lr": (_ENS, True),
+    # robustness check after freezing (not a finalist): F_latent_long's recipe with another pretraining seed
+    "R_latent_long_s1": ([("l_latent_s1", 500_000, "hpca100")], False),
 }
 ENSEMBLES |= {name: (lambda m=m, lr=lr: _pfn_ensemble(m, lr)) for name, (m, lr) in FINAL.items()}

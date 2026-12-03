@@ -12,6 +12,7 @@ from .train import train
 
 DEV_CSV = data.OUT / "dev_results.csv"
 FULL_CSV = data.OUT / "full_results.csv"
+LOO_CSV = data.OUT / "loo_results.csv"
 PRED_STORE = data.STORE / "dev_pred"  # per-checkpoint development predictions (for post-hoc ensembles), outside git
 
 
@@ -45,22 +46,24 @@ def cmd_dev(a):
 
 
 def cmd_full(a):
+    """Full protocol (25 saved outer folds), development protocol (--dev) or leave-one-out (--loo)."""
     for name in a.names:
         predictor, meta = ENSEMBLES[name]()
         t = time.time()
-        splits = ev.full_splits() if not a.dev else ev.dev_splits()
+        mode = "dev" if a.dev else "loo" if a.loo else "full"
+        splits = {"dev": ev.dev_splits, "loo": ev.loo_splits, "full": ev.full_splits}[mode]()
         pred = ev.predict(predictor, splits)
-        out = data.OUT / ("dev_pred" if a.dev else "full_pred")
+        out = data.OUT / f"{mode}_pred"
         out.mkdir(parents=True, exist_ok=True)
         pred.to_csv(out / f"{name}.csv.gz", index=False)
-        if a.dev:
+        if mode == "dev":
             row = dict(run=name, **meta, **ev.summary_dev(pred), seconds=time.time() - t)
             append(DEV_CSV, [row])
         else:
-            s = ev.summary_full(pred[pred.stage == "outer"])
+            s = ev.summary_full(pred if mode == "loo" else pred[pred.stage == "outer"])
             row = dict(name=name, **meta, **{f"{k}_{st}": v for st, r in s.iterrows() for k, v in r.items()},
                        seconds=time.time() - t)
-            append(FULL_CSV, [row])
+            append(LOO_CSV if mode == "loo" else FULL_CSV, [row])
         print(json.dumps(row), flush=True)
 
 
@@ -87,6 +90,7 @@ def main():
     p = sub.add_parser("full")
     p.add_argument("names", nargs="+")
     p.add_argument("--dev", action="store_true", help="development protocol instead of the 25 outer folds")
+    p.add_argument("--loo", action="store_true", help="leave-one-out instead of the 25 outer folds")
     p = sub.add_parser("blend")
     p.add_argument("name")
     p.add_argument("members", nargs="+", help="stored dev prediction names, e.g. s_latent_ckpt_0080000_pca100 lr_ref")

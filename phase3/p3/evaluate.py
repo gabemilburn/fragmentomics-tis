@@ -135,6 +135,12 @@ def full_splits(repeats=range(5)):
         yield ("outer", r, f, -1), tr, te
 
 
+def loo_splits():
+    n = len(data.artemis()[1])
+    for i in range(n):
+        yield ("loo", 0, i, -1), np.delete(np.arange(n), i), np.array([i])
+
+
 def predict(predictor, splits) -> pd.DataFrame:
     _, y, pm = data.artemis()
     rows = []
