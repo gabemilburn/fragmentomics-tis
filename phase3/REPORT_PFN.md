@@ -10,7 +10,7 @@ All runs: `LEADERBOARD.md`, `outputs/dev_results.csv`, `outputs/full_results.csv
 | Generic-prior PFN (A2, 100k tasks) | 51.9 ± 1.3 | 49.4 | 73.0 | 49.3 | 84.4 | 1.375 |
 | **Specialized PFN, latent prior (100k tasks)** | **68.8 ± 1.6** | 67.5 | 83.2 | 68.1 | 92.0 | 0.955 |
 | Specialized PFN, latent prior (500k), healthy-referenced PCA | 68.8 ± 1.5 | 68.5 | 83.2 | 69.4 | 92.1 | 0.951 |
-| Same recipe, second pretraining seed (robustness check) | 68.7 | 68.5 | 82.4 | 69.1 | — | — |
+| Same recipe, second pretraining seed (robustness check, after freezing) | 68.7 ± 1.4 | 68.5 | 82.4 | 69.1 | 92.1 | 0.945 |
 | Specialized PFN, focused latent prior (200k) | 68.5 ± 2.1 | 67.9 | 83.9 | 68.8 | 91.6 | 0.988 |
 | **Ensemble of 5 specialized PFNs** | **69.4 ± 1.3** | 69.2 | 83.6 | 69.8 | 92.0 | 0.948 |
 | **5 PFNs + L2 logistic regression** | **70.5 ± 1.3** | 70.1 | 84.7 | 70.6 | 92.4 | 0.914 |
@@ -137,7 +137,7 @@ representation: probe accuracy spans ~0.25–0.9 across tasks, against ~0.65 on 
 | hybrid latent 0.4 + ref + bio + canc (`m_hybrid`) | B6 | as components | 65.6 | |
 | latent 0.8 + generic 0.2 (`m_lat_gen`) / generic → latent curriculum (`c_gen2lat`) | B6 | — | 64.6 / 63.0 | |
 | focused latent: always 7 classes, n 110–190, calibrated effect (`s_focus`, 200k) | B1 | — | 68.9 | 68.5 |
-| latent, 500k tasks (`l_latent`; seed 1: `l_latent_s1`) | B1 | — | 68.7 / 68.9 | 68.8 / 68.7 |
+| latent, 500k tasks (`l_latent`; seed 1: `l_latent_s1`) | B1 | — | 68.7 / 68.9 | 68.8 / 68.7 (hpca100) |
 | canc, 300k tasks (`l_canc`) | B7 | as canc | 68.6 at 80k → 65.5 at 300k | |
 | focused latent + canc, 500k (`l_focus_mix`) | B6 | as canc | 68.8 (160k), 68.2 (500k) | |
 | canc / canc + latent, warm-started from `l_latent`@500k, 60k (`w_canc`, `w_canc_mix`) | B6/B7 | as canc | 69.0 / 68.7 | |
@@ -225,7 +225,7 @@ See `outputs/loo_results.csv`. Filled in at the end of the run (section 10).
 - **Pretraining throughput:** alone on the H100, ~350 tasks/s, so 100k tasks take 4.7 min and 500k take ~25 min. Most runs
   here shared the GPU with 1–2 others, so wall-clock minutes in `LEADERBOARD.md` and `cost_vs_accuracy.png` are inflated.
 - **Total pretraining:** 6.2 run-hours over 26 runs, about 3.5 GPU-hours of wall-clock because runs overlapped. Total
-  project GPU use is well under the plan's 20 GPU-hour budget. The generic SCM dump took ~40 CPU-minutes on 17 workers.
+  project GPU use is well under the plan's 20 GPU-hour budget. The generic SCM dump ran on 17 CPU workers.
 - **Inference:** priors are pretrained once and reused for every fold, so there is no per-fold training. One PFN with 32
   permutations takes ~0.1 s per outer fold; the 25-fold protocol takes ~3 s per PFN and ~12 s for the 5-PFN ensemble.
   The +LR ensemble takes ~2 min, dominated by fitting LR on 2,322 features.
@@ -255,7 +255,7 @@ See `outputs/loo_results.csv`. Filled in at the end of the run (section 10).
      Phase I model.
 - **Confidence.**
   - Low for any difference under ~3 pp. All results are exploratory on a cohort examined repeatedly since Phase I.
-  - The dev protocol was used for ~150 selection comparisons. The best dev numbers (69–70%) are optimistically biased,
+  - The dev protocol was used for ~590 evaluations. The best dev numbers (69–70%) are optimistically biased,
     and the dev-only gain from healthy-referenced inputs did not reproduce on the full protocol.
   - Full-CV repeats share patients, so they are not independent validation.
   - The safest reading: a tiny, cheaply pretrained, specialized PFN matches the best published-style baselines here (68–70%),

@@ -83,3 +83,9 @@ cd fragmentomics-tis/phase3
   healthy-referenced PCA does not reproduce on the full protocol (F_latent_long 68.8 = F_latent 68.8).
 - Finalist checkpoints copied to `checkpoints/` (committed, 23 MB). Next: TabPFN-3.5 B1 (unreduced) as an external ensemble
   member (Phase I's most complementary model), report.
+- 03:30-03:50 TabPFN-3.5 B1 (Phase I pipeline, seed 0): 64.1 full CV vs Phase I 67.1 (88% identical predictions; seed
+  sensitivity from per-estimator feature subsampling). As an ensemble member: +0.4 pp dev, not adopted.
+  Robustness (after freezing): `l_latent_s1` (seed 1) full CV 68.7 vs 68.8 for seed 0.
+  Paired bootstrap vs Phase I (`outputs/paired_bootstrap.csv`): every PFN / ensemble CI spans zero vs L2 LR and TabPFN;
+  specialized vs generic +16.9 [12.8, 21.1]. Figures in `outputs/figures/`. REPORT_PFN.md written.
+  LOOCV (`cli full --loo`): F_latent_long 68.6, F_ens5 69.5; F_ens5_lr running.
