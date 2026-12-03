@@ -35,6 +35,7 @@ RUNS = {r.name: r for r in [
     Run("w_canc_mix", {"canc": 0.5, "latent": 0.5}, tasks=60_000, lr=3e-4, init=str(data.STORE / "runs/l_latent/ckpt_0500000.pt")),
     # Round 2: longer pretraining and a wider/deeper model on the best screening prior
     Run("l_latent", {"latent": 1.0}, tasks=500_000),
+    Run("l_latent_s1", {"latent": 1.0}, tasks=500_000, seed=1),
     Run("l_latent_wide", {"latent": 1.0}, tasks=500_000,
         model=dict(dim=192, heads=6, hidden=384, layers=6, max_classes=10, col_norm=True)),
 ]}
@@ -53,6 +54,7 @@ ENSEMBLES = {
     "lr_ref": lambda: (LRPredictor(), {"kind": "reference"}),
     **{f"tabpfn_pca{k}": (lambda k=k: (TabPFNPredictor(k), {"kind": f"reference: TabPFN-3.5 (Phase I config), PCA-{k}"}))
        for k in (50, 100, 125)},
+    "tabpfn_B1": lambda: (TabPFNPredictor(None, "B1"), {"kind": "reference: TabPFN-3.5 (Phase I config), B1 unreduced"}),
     # fold-local fine-tuning of s_latent@80k (pca100) on tasks from the partition's training rows
     **{f"ft_lat_s{s}_lr{lr}{'_np' if p is None else ''}": (lambda s=s, lr=lr, p=p: (
         _ft("s_latent", 80_000, "pca100", steps=s, lr=lr, prior=p), {"kind": f"finetune steps={s} lr={lr} prior={p}"}))
@@ -68,13 +70,17 @@ def _pfn_ensemble(members, lr=False):
     return Ensemble(preds), {"kind": kind}
 
 
-# Finalists for the full repeated-CV protocol, fixed from development (inner) results only.
+# Finalists for the full repeated-CV protocol, fixed from development (inner) results only. Rule: final checkpoint of
+# each run (no mid-run checkpoint picking), representation chosen by dev inner accuracy; the ensemble takes every run
+# whose final checkpoint reaches >= 68% dev inner. s_canc is left out: its 68% seed is one of two modes (62.6 / 68.5).
+_ENS = [("l_latent", 500_000, "hpca100"), ("s_focus", 200_000, "hpca50"), ("w_canc", 60_000, "hpca125"),
+        ("w_canc_mix", 60_000, "hpca125"), ("l_focus_mix", 500_000, "hpca100")]
 FINAL = {
-    "F_generic": [("s_generic", 100_000, "pca25")],         # A2 generic-prior baseline
-    "F_latent": [("s_latent", 100_000, "pca100")],          # first specialized prior, same budget, standard PCA
-    "F_latent_long": [("l_latent", 500_000, "hpca100")],
-    "F_focus": [("s_focus", 200_000, "hpca50")],
-    "F_canc": [("s_canc", 100_000, "hpca100")],
-    "F_ens3": [("l_latent", 500_000, "hpca100"), ("s_focus", 200_000, "hpca50"), ("s_canc", 100_000, "hpca100")],
+    "F_generic": ([("s_generic", 100_000, "pca25")], False),    # A2 generic-prior baseline, 100k tasks
+    "F_latent": ([("s_latent", 100_000, "pca100")], False),     # specialized prior at the same budget, standard PCA
+    "F_latent_long": ([("l_latent", 500_000, "hpca100")], False),
+    "F_focus": ([("s_focus", 200_000, "hpca50")], False),       # best single final checkpoint on dev
+    "F_ens5": (_ENS, False),
+    "F_ens5_lr": (_ENS, True),
 }
-ENSEMBLES |= {name: (lambda m=m: _pfn_ensemble(m)) for name, m in FINAL.items()}
+ENSEMBLES |= {name: (lambda m=m, lr=lr: _pfn_ensemble(m, lr)) for name, (m, lr) in FINAL.items()}
