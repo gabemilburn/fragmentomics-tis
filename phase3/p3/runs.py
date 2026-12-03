@@ -1,5 +1,5 @@
 """Experiment registry: every pretraining run and every evaluated predictor/ensemble, by name."""
-from .evaluate import Ensemble, LRPredictor, PFNPredictor
+from .evaluate import Ensemble, LRPredictor, PFNPredictor, TabPFNPredictor
 from .train import Run
 
 RUNS = {r.name: r for r in [
@@ -13,6 +13,14 @@ RUNS = {r.name: r for r in [
     Run("s_latent_se", {"latent": 1.0}, model=dict(dim=128, heads=4, hidden=256, layers=4, max_classes=10, scale_emb=True)),
     # Patient-level (row) tokens: 3.5M params, far cheaper per task than cell tokens
     Run("s_row", {"latent": 1.0}, model=dict(arch="row"), tasks=300_000, batch=64, lr=5e-4, warmup=200),
+    # B6 hybrids: mixture of the real-background and latent priors; curriculum from generic SCM tasks to latent
+    Run("m_hybrid", {"latent": 0.4, "ref": 0.2, "bio": 0.2, "canc": 0.2}),
+    Run("c_gen2lat", {"generic": 1.0, "latent": 0.0}, priors_end={"generic": 0.0, "latent": 1.0}),
+    Run("m_lat_gen", {"latent": 0.8, "generic": 0.2}),
+    # Focused latent prior: always 7 classes, ARTEMIS-like context sizes, effect sizes around the real difficulty
+    # (LR probe ~0.45-0.75 vs ~0.65 on ARTEMIS)
+    Run("s_focus", {"latent": 1.0}, prior_overrides={"latent": {"effect": (0.3, 0.9)}},
+        task=dict(n_train=(110, 190), classes=(7, 7), p_max_classes=1.0), tasks=200_000),
     # Round 2: longer pretraining and a wider/deeper model on the best screening prior
     Run("l_latent", {"latent": 1.0}, tasks=500_000),
     Run("l_latent_wide", {"latent": 1.0}, tasks=500_000,
@@ -32,6 +40,8 @@ def _ft(run, tasks, rep, **kw):
 
 ENSEMBLES = {
     "lr_ref": lambda: (LRPredictor(), {"kind": "reference"}),
+    **{f"tabpfn_pca{k}": (lambda k=k: (TabPFNPredictor(k), {"kind": f"reference: TabPFN-3.5 (Phase I config), PCA-{k}"}))
+       for k in (50, 100, 125)},
     # fold-local fine-tuning of s_latent@80k (pca100) on tasks from the partition's training rows
     **{f"ft_lat_s{s}_lr{lr}{'_np' if p is None else ''}": (lambda s=s, lr=lr, p=p: (
         _ft("s_latent", 80_000, "pca100", steps=s, lr=lr, prior=p), {"kind": f"finetune steps={s} lr={lr} prior={p}"}))

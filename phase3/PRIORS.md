@@ -28,6 +28,12 @@ dispersion and `d_{c,t}` are optional sub-type offsets (probability 0.3; 3 sub-t
 signal). Class prevalences ~ Dirichlet(alpha 1), alpha ~ logU(2, 30). Label noise: a fraction U(0, 0.1) of rows relabelled
 uniformly (never the front-loaded context rows).
 
+`cancer` signal (prior `canc`): with `D` = reference cancer specimens (LUCAS lung cancers, liver-risk cancers; n = 292)
+minus the healthy reference mean (standardized features), `D = U S V^T`, the class signal is `m_c = V_q diag(s_j / s_1) w_c`,
+`w_c ~ N(0, I_64)`: random combinations of the 64 leading real cancer-deviation axes, weighted by their singular values. This
+uses the independent cohorts' cancer/healthy flag (never ARTEMIS TOO labels); it is meant to make synthetic tumour signals
+live where real tumour-derived changes live (copy-number and fragment-size shifts shared across cancer types).
+
 Signal kinds (mixed per task with Dirichlet(0.7) weights, then RMS-normalized; with probability `shared` a common
 "cancer" component of weight U(0, 2) is added to every class):
 - `dense`: `m_c ~ N(0, I_P)`.
@@ -51,6 +57,10 @@ Signal kinds (mixed per task with Dirichlet(0.7) weights, then RMS-normalized; w
 | `bio` | B4 | real reference specimens (sampled without replacement), random 30-100% column subset | genomic only, shared cancer component with probability 0.8, amplitude SD U(0.5, 1.5) | reference pool, unlabelled |
 | `ref_disc` | B5 | real reference specimens | discriminative labels from random (non)linear functions of the specimens' reference principal coordinates | reference pool, unlabelled |
 | `ref` | B4/B2 hybrid | real reference specimens | dense + sparse + subspace + genomic | reference pool, unlabelled |
+| `canc` | B7 | real reference specimens | `cancer` + sparse; shared tumour component (prob. 0.8) in the `cancer` span; amplitude SD U(0.3, 1.5) | reference pool + its cancer/healthy flag |
+| `m_hybrid` (run) | B6 | mixture per batch: latent 0.4, ref 0.2, bio 0.2, canc 0.2 | | as components |
+| `c_gen2lat` (run) | B6 | curriculum: weight moves linearly from generic SCM to latent over training | | none |
+| `m_lat_gen` (run) | B6 | mixture: latent 0.8, generic SCM 0.2 | | none |
 
 **Reference pool** (`data.reference`): 1,276 specimens from the ARTEMIS repository's other cohorts with the same 2,322
 features: Cristiano detection-cohort healthy individuals (215), LUCAS train and test (853), liver-risk cohort (208). None is a TOO

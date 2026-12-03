@@ -100,6 +100,22 @@ class LRPredictor:
         return m.predict_proba(X[te])
 
 
+class TabPFNPredictor:
+    """Reference: the Phase I TabPFN-3.5 configuration (model version, checkpoint, n_estimators) on
+    standardize -> PCA-k (k capped at n_train - 1, as for the PFN),
+    fitted per partition."""
+
+    def __init__(self, k=125, seed=0):
+        self.k, self.seed = k, seed
+
+    def __call__(self, tr, te):
+        from p1.models import _tabpfn
+        from sklearn.decomposition import PCA
+        X, y, _ = data.artemis()
+        m = make_pipeline(StandardScaler(), PCA(min(self.k, len(tr) - 1), svd_solver="full"), _tabpfn(self.seed)).fit(X[tr], y[tr])
+        return m.predict_proba(X[te])
+
+
 class Ensemble:
     def __init__(self, members, weights=None):
         self.members = members
