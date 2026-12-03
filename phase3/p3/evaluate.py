@@ -30,13 +30,15 @@ def parse_rep(rep: str) -> tuple[str, str]:
     return fs or "B3", kind
 
 
-def inputs(rep: str, tr: np.ndarray, te: np.ndarray, dev="cuda") -> torch.Tensor:
-    """Train-local representation of the stacked [train; test] rows: 'pca<k>', 'mpca' (modality-wise) or 'raw'."""
+def inputs(rep: str, tr: np.ndarray, te: np.ndarray, dev="cuda", cols: np.ndarray | None = None) -> torch.Tensor:
+    """Train-local representation of the stacked [train; test] rows: 'pca<k>', 'mpca' (modality-wise) or 'raw',
+    optionally on a subset of the raw feature columns."""
     fs, kind = parse_rep(rep)
     X, _, _ = data.artemis(fs)
-    x = torch.tensor(X[np.r_[tr, te]], device=dev)[None]
+    cols = np.arange(X.shape[1]) if cols is None else cols
+    x = torch.tensor(X[np.r_[tr, te]][:, cols], device=dev)[None]
     if kind == "mpca":
-        mod = data.modality(fs)
+        mod = data.modality(fs)[cols]
         groups = [torch.tensor(np.flatnonzero(mod == m), device=dev) for m in data.MODALITIES if (mod == m).any()]
         ks = [data.MODALITY_PCS[m] for m in data.MODALITIES if (mod == m).any()]
         return represent(x, len(tr), None, groups, ks)
@@ -49,23 +51,29 @@ def _model(path: str, dev="cuda") -> PFN:
 
 
 class PFNPredictor:
-    """Averages class probabilities over n_perm random relabelings of the classes (the first is the identity)."""
+    """Averages class probabilities over n_perm random relabelings of the classes (the first is the identity) and,
+    with bags > 0, over random subsets of a fraction bag_frac of the raw feature columns (fixed per predictor)."""
 
-    def __init__(self, ckpt, rep="pca50", n_perm=16, seed=0, dev="cuda"):
+    def __init__(self, ckpt, rep="pca50", n_perm=16, bags=0, bag_frac=0.7, seed=0, dev="cuda"):
         self.model = _model(str(ckpt), dev) if not isinstance(ckpt, PFN) else ckpt
         self.rep, self.dev = rep, dev
         g = torch.Generator().manual_seed(seed)
         self.perms = torch.stack([torch.arange(K)] + [torch.randperm(K, generator=g) for _ in range(n_perm - 1)]).to(dev)
+        P = data.artemis(parse_rep(rep)[0])[0].shape[1]
+        rng = np.random.default_rng(seed)
+        self.bags = [None] if bags == 0 else [np.sort(rng.permutation(P)[: int(bag_frac * P)]) for _ in range(bags)]
+
+    def __call__(self, tr, te) -> np.ndarray:
+        return np.mean([self.predict(inputs(self.rep, tr, te, self.dev, cols), tr) for cols in self.bags], 0)
 
     @torch.no_grad()
-    def __call__(self, tr, te) -> np.ndarray:
+    def predict(self, x: torch.Tensor, tr) -> np.ndarray:
         _, y, _ = data.artemis()
-        x = inputs(self.rep, tr, te, self.dev)
-        n = len(self.perms)
+        n, n_te = len(self.perms), x.shape[1] - len(tr)
         y_tr = self.perms[:, torch.tensor(y[tr], device=self.dev)]
         with torch.autocast("cuda", dtype=torch.bfloat16):
             logits = self.model(x.expand(n, -1, -1), y_tr, K)
-        p = torch.softmax(logits.float(), -1).gather(2, self.perms[:, None, :].expand(-1, len(te), -1))
+        p = torch.softmax(logits.float(), -1).gather(2, self.perms[:, None, :].expand(-1, n_te, -1))
         return p.mean(0).cpu().numpy()
 
 
@@ -110,6 +118,18 @@ def predict(predictor, splits) -> pd.DataFrame:
         d = pd.DataFrame(p, columns=[f"p{c}" for c in range(K)])
         rows.append(d.assign(stage=stage, repeat=r, fold=f, inner=j, id=pm.id.to_numpy()[te], y=y[te], pred=p.argmax(1)))
     return pd.concat(rows, ignore_index=True)
+
+
+def blend(preds: list[pd.DataFrame], weights=None) -> pd.DataFrame:
+    """Weighted mean of class probabilities from aligned prediction tables (same splits, same row order)."""
+    pc = [f"p{c}" for c in range(K)]
+    w = np.ones(len(preds)) / len(preds) if weights is None else np.asarray(weights) / np.sum(weights)
+    out = preds[0].copy()
+    for d in preds[1:]:
+        assert (d.id.to_numpy() == out.id.to_numpy()).all()
+    out[pc] = sum(wi * d[pc].to_numpy() for wi, d in zip(w, preds))
+    out["pred"] = out[pc].to_numpy().argmax(1)
+    return out
 
 
 def summary_dev(pred: pd.DataFrame) -> dict:

@@ -57,7 +57,8 @@ def checkpoint_marks(total: int) -> list[int]:
     return marks + [total]
 
 
-def train(run: Run, dev="cuda") -> dict:
+def train(run: Run, dev="cuda", mem_frac=0.5) -> dict:
+    torch.cuda.set_per_process_memory_fraction(mem_frac)  # leave room for concurrent evaluation jobs
     torch.manual_seed(run.seed)
     run.dir.mkdir(parents=True, exist_ok=True)
     model = PFN(**run.model).to(dev) if run.init is None else PFN.load(run.init, dev).train()

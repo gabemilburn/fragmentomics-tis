@@ -4,7 +4,8 @@ Kept: one token per table cell, alternating attention between features (within a
 column, queries attend only to labelled rows), a target column, an MLP decoder on the target-column tokens.
 Changed: (1) labels enter through a class embedding with an extra "unlabelled" index instead of a linear map of the
 scalar class code, (2) pre-LN blocks with fused SDPA attention, (3) per-column standardization is optional, since the
-PCA inputs already carry a meaningful relative scale.
+PCA inputs already carry a meaningful relative scale, and (4) optionally an embedding of each column's log scale is
+added to its cells, so standardized inputs keep the relative variance of the principal components.
 """
 import torch
 import torch.nn.functional as F
@@ -48,11 +49,13 @@ class Block(nn.Module):
 
 class PFN(nn.Module):
     def __init__(self, dim: int = 128, heads: int = 4, hidden: int = 256, layers: int = 4, max_classes: int = 10,
-                 col_norm: bool = True):
+                 col_norm: bool = True, scale_emb: bool = False):
         super().__init__()
-        self.config = dict(dim=dim, heads=heads, hidden=hidden, layers=layers, max_classes=max_classes, col_norm=col_norm)
+        self.config = dict(dim=dim, heads=heads, hidden=hidden, layers=layers, max_classes=max_classes, col_norm=col_norm,
+                           scale_emb=scale_emb)
         self.max_classes, self.col_norm = max_classes, col_norm
         self.x_enc = nn.Linear(1, dim)
+        self.s_enc = nn.Linear(1, dim) if scale_emb else None
         self.y_enc = nn.Embedding(max_classes + 1, dim)
         self.blocks = nn.ModuleList(Block(dim, heads, hidden) for _ in range(layers))
         self.norm = nn.LayerNorm(dim)
@@ -62,10 +65,12 @@ class PFN(nn.Module):
         """x: (B, rows, features) with the n_train labelled rows first; y_train: (B, n_train) in [0, n_classes).
         Returns logits (B, rows - n_train, n_classes)."""
         n_train = y_train.shape[1]
+        sd = x[:, :n_train].std(1, keepdim=True)
         if self.col_norm:
-            mu, sd = x[:, :n_train].mean(1, keepdim=True), x[:, :n_train].std(1, keepdim=True)
-            x = (x - mu) / (sd + 1e-6)
+            x = (x - x[:, :n_train].mean(1, keepdim=True)) / (sd + 1e-6)
         x = self.x_enc(x.clamp(-50, 50).unsqueeze(-1))
+        if self.s_enc is not None:  # column scale relative to the largest column, so scale information survives col_norm
+            x = x + self.s_enc(torch.log(sd / sd.amax(-1, keepdim=True) + 1e-6).unsqueeze(-1))
         y = torch.full(x.shape[:2], self.max_classes, device=x.device, dtype=torch.long)
         y[:, :n_train] = y_train
         h = torch.cat([x, self.y_enc(y).unsqueeze(2)], 2)

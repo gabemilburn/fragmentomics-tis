@@ -39,3 +39,13 @@ cd fragmentomics-tis/phase3
   Training shows a long plateau at chance (loss ~1.79) until ~20-30k tasks, then a sharp drop.
 - Long jobs now run detached (`setsid nohup ./queue.sh ...`) so they survive a disconnect.
 - Queue: s_emp, s_bio, s_ref_disc, s_ref, s_generic (train + dev on pca25/50/100).
+- 01:00-01:45 Screening (dev inner acc, best ckpt x rep; SE ~1.6-2 pp): `s_latent` 66.3, `s_bio` 65.4, `s_emp` 62.4,
+  `s_latent_disc` 59.3; LR 65.0. Tests on `s_latent`@80k pca100:
+  - feature-subset bagging (16 bags x 70% of raw columns): 66.5 (no gain).
+  - fold-local fine-tuning on tasks resampled from the partition's own training rows (`p3/finetune.py`, 300 steps,
+    lr 1e-4 or 3e-5, alternating with latent-prior batches): 66.0 / 66.0, slightly worse log loss. Dropped.
+  - post-hoc blends (`./blend.sh`, equal weights over stored dev predictions): +LR 67.3, +s_bio+LR 67.1.
+- Hypothesis: `col_norm` standardizes every PCA column inside the model, discarding the relative PC variances
+  (whitening hurt LR earlier). Added `scale_emb` (log column-scale embedding); screening `s_latent_nocn` and `s_latent_se`.
+- Round 2 queued: `l_latent` (500k tasks), `l_latent_wide` (dim 192, 6 layers, 500k).
+- Concurrent jobs: training now caps itself at 50% of GPU memory.

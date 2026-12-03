@@ -12,6 +12,7 @@ from .train import train
 
 DEV_CSV = data.OUT / "dev_results.csv"
 FULL_CSV = data.OUT / "full_results.csv"
+PRED_STORE = data.STORE / "dev_pred"  # per-checkpoint development predictions (for post-hoc ensembles), outside git
 
 
 def ckpts(run: str, which: str) -> list[Path]:
@@ -34,6 +35,8 @@ def cmd_dev(a):
             for rep in a.reps:
                 t = time.time()
                 pred = ev.predict(ev.PFNPredictor(path, rep, a.n_perm), ev.dev_splits())
+                PRED_STORE.mkdir(parents=True, exist_ok=True)
+                pred.to_csv(PRED_STORE / f"{run}_{path.stem}_{rep.replace(':', '-')}.csv.gz", index=False)
                 s = ev.summary_dev(pred)
                 rows.append(dict(run=run, tasks=int(path.stem.split("_")[1]), rep=rep, n_perm=a.n_perm, **s,
                                  seconds=time.time() - t))
@@ -61,6 +64,16 @@ def cmd_full(a):
         print(json.dumps(row), flush=True)
 
 
+def cmd_blend(a):
+    """Equal-weight blend of stored development predictions (files in PRED_STORE or outputs/dev_pred)."""
+    find = lambda n: next(p for p in (PRED_STORE / f"{n}.csv.gz", data.OUT / "dev_pred" / f"{n}.csv.gz") if p.exists())  # noqa: E731
+    pred = ev.blend([pd.read_csv(find(n)) for n in a.members])
+    row = dict(run=a.name, kind="blend:" + "+".join(a.members), **ev.summary_dev(pred))
+    if a.save:
+        append(DEV_CSV, [row])
+    print(json.dumps(row), flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -74,6 +87,10 @@ def main():
     p = sub.add_parser("full")
     p.add_argument("names", nargs="+")
     p.add_argument("--dev", action="store_true", help="development protocol instead of the 25 outer folds")
+    p = sub.add_parser("blend")
+    p.add_argument("name")
+    p.add_argument("members", nargs="+", help="stored dev prediction names, e.g. s_latent_ckpt_0080000_pca100 lr_ref")
+    p.add_argument("--save", action="store_true", help="append the result to dev_results.csv")
     a = ap.parse_args()
     if a.cmd == "train":
         for r in a.runs:
@@ -83,6 +100,8 @@ def main():
         cmd_dev(a)
     elif a.cmd == "full":
         cmd_full(a)
+    elif a.cmd == "blend":
+        cmd_blend(a)
 
 
 if __name__ == "__main__":

@@ -58,7 +58,8 @@ def reference(feature_set: str = "B3") -> tuple[np.ndarray, pd.DataFrame]:
         d = pd.read_csv(base / rel, index_col=0)
         if name.startswith("cristiano"):
             d = d[d.type == "healthy"]
-        frames.append(d.assign(cohort=name))
+        frames.append(d.copy())
+        frames[-1]["cohort"] = name
     d = pd.concat(frames, ignore_index=True).drop_duplicates("id")
     d = d.merge(ref, on="id", how="left")
     assert not d.id.isin(pm.id).any() and not d.patient.isin(too_patients).any()
