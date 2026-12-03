@@ -64,3 +64,9 @@ cd fragmentomics-tis/phase3
 - **`s_canc` + healthy-referenced PCA: 68.1 (hpca100 @80k), 67.1-68.1 across checkpoints and k** - best single model so
   far. Blend with `l_latent`@500k pca125: 68.8. Queued `s_canc_h` (pretraining tasks on the same fixed healthy scale)
   and `l_canc` (300k), plus `s_focus` (7 classes, calibrated effect sizes), `c_gen2lat`, `m_lat_gen`.
+- 02:25 `s_canc_h` 67.7 (= s_canc; matching the fixed scale in pretraining does not matter). `c_gen2lat` 63.0,
+  `m_lat_gen` 64.6 (generic SCM tasks hurt in curriculum and mixture). `s_focus` (200k): pca125 67.5, **hpca50 68.9**;
+  `l_latent`@500k **hpca100 68.7** (vs 67.5 on pca125): healthy-referenced inputs are a consistent ~+1 pp across priors.
+  Equal-weight PFN ensemble l_latent(hpca100) + s_focus(hpca50) + s_canc(hpca100): **70.0** inner (68.6 outer-0);
+  adding LR: 68.7. Queued `l_focus_mix` (latent+canc, focused tasks, 500k), `l_canc` (300k), `s_canc_s{1,2,3}`.
+- Lesson: never run 4 trainings at once (OOM); `pkill -f` patterns also match the invoking shell.

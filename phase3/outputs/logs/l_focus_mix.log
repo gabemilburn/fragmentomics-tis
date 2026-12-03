@@ -1,0 +1,4 @@
+l_focus_mix tasks 1600 loss 1.9445 t 12s
+l_focus_mix tasks 3200 loss 1.9260 t 24s
+l_focus_mix tasks 4800 loss 1.9192 t 36s
+l_focus_mix tasks 6400 loss 1.9187 t 49s

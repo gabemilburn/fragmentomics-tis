@@ -24,6 +24,11 @@ RUNS = {r.name: r for r in [
     # canc with healthy-referenced scaling in pretraining too (no per-task standardization; centre-only before PCA)
     Run("s_canc_h", {"canc": 1.0}, prior_overrides={"canc": {"task_std": False}}, task=dict(scale=False)),
     Run("l_canc", {"canc": 1.0}, tasks=300_000),
+    # independent seeds of s_canc (seed ensemble)
+    *[Run(f"s_canc_s{i}", {"canc": 1.0}, seed=i) for i in (1, 2, 3)],
+    # focused task distribution on the two best prior families, long run
+    Run("l_focus_mix", {"latent": 0.5, "canc": 0.5}, prior_overrides={"latent": {"effect": (0.3, 0.9)}},
+        task=dict(n_train=(110, 190), classes=(7, 7), p_max_classes=1.0), tasks=500_000),
     # Round 2: longer pretraining and a wider/deeper model on the best screening prior
     Run("l_latent", {"latent": 1.0}, tasks=500_000),
     Run("l_latent_wide", {"latent": 1.0}, tasks=500_000,
