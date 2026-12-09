@@ -54,12 +54,15 @@ Audit date: 2026-12-01. Every number below was checked directly against the down
 - **Protocol:** leave-one-out over the 226 samples, one SGE task each. Inside each task there are 10 GBM base learners (DELFI, Cov, Ratios, z-scores, LTR, LINE, Sat, SINE, RNA/DNA TE, Epi; caret 5-fold, seed 1234) and a GBM stacker. The paper's model is `ARTEMIS_DELFI_raw_Ensemble`.
 - **Reproduction check, done:**
   1. I took `data/Cristiano_Detection/Results/Cross_Validation_scores.csv`, model `ARTEMIS_single_DELFI_SSLs_Ensemble`, with the threshold at 90% specificity (0.305, giving 193/208 detected).
-  2. I added the lung-monitoring patients, for n=210.
-  3. On `data/Cristiano_TOO/Results/Cross_Validation_scores.csv` this gives **top-1 68.1%, top-2 82.9%**, which matches the paper (68% / 83%).
-  4. Per class, top-1: Breast 79%, Bile 75%, CRC 65%, Gastric 75%, Lung 40%, Ovarian 70%, Pancreatic 67%.
+  2. I added the lung-monitoring patients. The first version of this audit got n=210 here. **Corrected 2026-12-09: n=211.**
+  3. On `data/Cristiano_TOO/Results/Cross_Validation_scores.csv` this gives **top-1 68.2% (144/211), top-2 82.9% (175/211)**, which matches the paper's Table 2 cell for cell (68% / 83%, n=211).
+  4. Per class, top-1: Breast 79%, Bile 75%, CRC 65%, Gastric 75%, Lung 42% (13/31), Ovarian 70%, Pancreatic 67%.
+  - **Subset definition** (from `code/Table2.Rmd`, Table 2 legend and Methods): the 192 detected cancers in the TOO matrix, plus the baseline draw of all 19 lung-monitoring patients. The 19 lung patients are **not** detection-gated, because they are not in the 423-sample detection cohort. The gate is the detection classifier's score, not tumor fraction: 67 of the 192 detected cancers have DFT tumor fraction 0.
+  - **Why the first version had 210:** `Table2.Rmd` dedupes the lung patients after `dplyr::right_join`, which keeps the row order of `meta2.csv`. A pandas right merge keeps the row order of `dynamics.csv` instead. For CGPLLU271 that picks the day-259 post-treatment draw `PGDX17778P10`, which is not in the TOO matrix, rather than the baseline `PGDX17778P6`.
+  - The per-sample list is `audit/artemis_too_detected_subset.csv`, written by `audit/artemis_too_detected_subset.py`. It has 226 rows, with `in_published_subset` flagging the 211. The 15 excluded samples are Pancreatic 7, Gastric 3, Breast 2, and one each of CRC, Ovarian and Bile.
 - **Other figures from the same score files:**
   - Unconditional top-1 over all 226 samples: 65.9%.
-  - DELFI-only base learner (`Mathios_DELFI`): 62.8% unconditional; 64.3% top-1 and 80.5% top-2 on the detected subset.
+  - DELFI-only base learner (`Mathios_DELFI`): 62.8% unconditional. On the detected subset (n=211) it gets 64.5% top-1 and 80.6% top-2; the first version reported 64.3% / 80.5% on n=210.
   - ARTEMIS-only: 57.1%.
 - **Pipeline reference, not needed for Phase I:** `code/ARTEMIS_Pipeline` contains feature generation from BAMs. The repeat k-mers need read sequence, so they cannot be recovered from FinaleDB coordinate files.
 - **LUCAS workflow** (`reproduce_lucas_wflow.zip`): this is the Mathios 2021 DELFI-LUCAS workflow, not Cristiano. Useful files:
