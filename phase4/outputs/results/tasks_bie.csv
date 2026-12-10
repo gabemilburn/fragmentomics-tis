@@ -1,0 +1,20 @@
+run,model,repeat,fold,status,seed,n_train,n_test,runtime_s,cand_index,calibrated,pca_k,context_blocks,params,n_warnings
+bie,klr_auto,0,0,ok,1000,521,228,7.47,21.0,,,,"{""kernel"": ""rbf"", ""gamma_mult"": 0.1, ""lam"": 1e-05}",0
+bie,krr_auto,0,0,ok,1000,521,228,0.91,1.0,,,,"{""kernel"": ""linear"", ""lam"": 0.001}",0
+bie,logreg_enet,0,0,ok,1000,521,228,11.12,10.0,,,,"{""C"": 10, ""l1_ratio"": 0.9}",0
+bie,logreg_l2,0,0,ok,1000,521,228,2.37,4.0,,,,"{""C"": 10}",0
+bie,majority,0,0,ok,1000,521,228,0.01,,,,,{},0
+bie,mlp,0,0,ok,1000,521,228,78.82,6.0,,,,"{""hidden_layer_sizes"": [64, 32], ""alpha"": 0.1, ""learning_rate_init"": 0.0003}",37
+bie,pfn_focus_mix,0,0,ok,1000,521,228,0.21,,,96.0,3.0,null,0
+bie,pfn_focus,0,0,ok,1000,521,228,0.21,,,96.0,3.0,null,0
+bie,pfn_generic,0,0,ok,1000,521,228,0.22,,,96.0,3.0,null,0
+bie,pfn_latent_long,0,0,ok,1000,521,228,0.21,,,96.0,3.0,null,0
+bie,pfn_latent,0,0,ok,1000,521,228,0.21,,,96.0,3.0,null,0
+bie,pfn_w_canc_mix,0,0,ok,1000,521,228,0.21,,,96.0,3.0,null,0
+bie,pfn_w_canc,0,0,ok,1000,521,228,0.21,,,96.0,3.0,null,0
+bie,random_forest,0,0,ok,1000,521,228,38.47,5.0,,,,"{""max_depth"": 10, ""min_samples_leaf"": 1, ""max_features"": 0.3}",0
+bie,svm_linear,0,0,ok,1000,521,228,12.15,0.0,True,,,"{""C"": 1}",0
+bie,svm_rbf,0,0,ok,1000,521,228,0.87,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+bie,tabpfn,0,0,ok,1000,521,228,0.63,,,,,{},0
+bie,teana_gbm,0,0,ok,1000,521,228,166.58,,,,,"[{""n_estimators"": 300, ""interaction_depth"": 5, ""learning_rate"": 0.05, ""min_samples_leaf"": 20}, {""n_estimators"": 300, ""interaction_depth"": 1, ""learning_rate"": 0.01, ""min_samples_leaf"": 20}, {""n_estimators"": 300, ""interaction_depth"": 1, ""learning_rate"": 0.01, ""min_samples_leaf"": 20}, {""n_estimators"": 200, ""interaction_depth"": 3, ""learning_rate"": 0.1, ""min_samples_leaf"": 10}, {""n_estimators"": 300, ""interaction_depth"": 5, ""learning_rate"": 0.05, ""min_samples_leaf"": 20}, {""n_estimators"": 300, ""interaction_depth"": 3, ""learning_rate"": 0.1, ""min_samples_leaf"": 15}, {""n_estimators"": 50, ""interaction_depth"": 5, ""learning_rate"": 0.1, ""min_samples_leaf"": 20}]",0
+bie,xgboost,0,0,ok,1000,521,228,88.59,11.0,,,,"{""max_depth"": 3, ""learning_rate"": 0.1, ""n_estimators"": 300, ""min_child_weight"": 1, ""reg_lambda"": 10}",0

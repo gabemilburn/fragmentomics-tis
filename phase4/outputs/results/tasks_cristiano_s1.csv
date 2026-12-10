@@ -1,0 +1,451 @@
+run,model,repeat,fold,status,seed,n_train,n_test,runtime_s,cand_index,calibrated,pca_k,context_blocks,params,n_warnings
+cristiano_s1,klr_auto,0,0,ok,1000,178,44,1.83,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,0,1,ok,1001,177,45,4.4,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,0,2,ok,1002,178,44,1.83,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,0,3,ok,1003,178,44,1.91,21.0,,,,"{""kernel"": ""rbf"", ""gamma_mult"": 0.1, ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,0,4,ok,1004,177,45,3.2,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,1,0,ok,1010,176,46,3.05,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,1,1,ok,1011,178,44,1.82,1.0,,,,"{""kernel"": ""linear"", ""lam"": 0.0001}",0
+cristiano_s1,klr_auto,1,2,ok,1012,177,45,4.43,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,1,3,ok,1013,180,42,4.22,21.0,,,,"{""kernel"": ""rbf"", ""gamma_mult"": 0.1, ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,1,4,ok,1014,177,45,1.78,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,2,0,ok,1020,178,44,3.14,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,2,1,ok,1021,176,46,3.06,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,2,2,ok,1022,179,43,1.8,1.0,,,,"{""kernel"": ""linear"", ""lam"": 0.0001}",0
+cristiano_s1,klr_auto,2,3,ok,1023,178,44,4.29,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,2,4,ok,1024,177,45,4.22,1.0,,,,"{""kernel"": ""linear"", ""lam"": 0.0001}",0
+cristiano_s1,klr_auto,3,0,ok,1030,177,45,1.76,1.0,,,,"{""kernel"": ""linear"", ""lam"": 0.0001}",0
+cristiano_s1,klr_auto,3,1,ok,1031,178,44,4.39,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,3,2,ok,1032,179,43,3.16,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,3,3,ok,1033,177,45,3.11,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,3,4,ok,1034,177,45,1.79,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,4,0,ok,1040,178,44,3.04,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,4,1,ok,1041,178,44,3.12,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,4,2,ok,1042,178,44,1.8,1.0,,,,"{""kernel"": ""linear"", ""lam"": 0.0001}",0
+cristiano_s1,klr_auto,4,3,ok,1043,177,45,4.38,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,klr_auto,4,4,ok,1044,177,45,4.16,0.0,,,,"{""kernel"": ""linear"", ""lam"": 1e-05}",0
+cristiano_s1,krr_auto,0,0,ok,1000,178,44,0.98,5.0,,,,"{""kernel"": ""linear"", ""lam"": 10}",0
+cristiano_s1,krr_auto,0,1,ok,1001,177,45,1.25,5.0,,,,"{""kernel"": ""linear"", ""lam"": 10}",0
+cristiano_s1,krr_auto,0,2,ok,1002,178,44,0.94,4.0,,,,"{""kernel"": ""linear"", ""lam"": 1}",0
+cristiano_s1,krr_auto,0,3,ok,1003,178,44,1.01,23.0,,,,"{""kernel"": ""rbf"", ""gamma_mult"": 0.1, ""lam"": 0.01}",0
+cristiano_s1,krr_auto,0,4,ok,1004,177,45,0.94,3.0,,,,"{""kernel"": ""linear"", ""lam"": 0.1}",0
+cristiano_s1,krr_auto,1,0,ok,1010,176,46,0.55,4.0,,,,"{""kernel"": ""linear"", ""lam"": 1}",0
+cristiano_s1,krr_auto,1,1,ok,1011,178,44,0.92,4.0,,,,"{""kernel"": ""linear"", ""lam"": 1}",0
+cristiano_s1,krr_auto,1,2,ok,1012,177,45,0.91,4.0,,,,"{""kernel"": ""linear"", ""lam"": 1}",0
+cristiano_s1,krr_auto,1,3,ok,1013,180,42,0.56,5.0,,,,"{""kernel"": ""linear"", ""lam"": 10}",0
+cristiano_s1,krr_auto,1,4,ok,1014,177,45,0.93,3.0,,,,"{""kernel"": ""linear"", ""lam"": 0.1}",0
+cristiano_s1,krr_auto,2,0,ok,1020,178,44,1.28,21.0,,,,"{""kernel"": ""rbf"", ""gamma_mult"": 0.1, ""lam"": 0.0001}",0
+cristiano_s1,krr_auto,2,1,ok,1021,176,46,1.23,0.0,,,,"{""kernel"": ""linear"", ""lam"": 0.0001}",0
+cristiano_s1,krr_auto,2,2,ok,1022,179,43,0.91,4.0,,,,"{""kernel"": ""linear"", ""lam"": 1}",0
+cristiano_s1,krr_auto,2,3,ok,1023,178,44,0.93,4.0,,,,"{""kernel"": ""linear"", ""lam"": 1}",0
+cristiano_s1,krr_auto,2,4,ok,1024,177,45,0.95,57.0,,,,"{""kernel"": ""laplacian"", ""gamma_mult"": 0.1, ""lam"": 0.001}",0
+cristiano_s1,krr_auto,3,0,ok,1030,177,45,1.24,4.0,,,,"{""kernel"": ""linear"", ""lam"": 1}",0
+cristiano_s1,krr_auto,3,1,ok,1031,178,44,0.93,0.0,,,,"{""kernel"": ""linear"", ""lam"": 0.0001}",0
+cristiano_s1,krr_auto,3,2,ok,1032,179,43,0.88,0.0,,,,"{""kernel"": ""linear"", ""lam"": 0.0001}",0
+cristiano_s1,krr_auto,3,3,ok,1033,177,45,0.55,0.0,,,,"{""kernel"": ""linear"", ""lam"": 0.0001}",0
+cristiano_s1,krr_auto,3,4,ok,1034,177,45,0.91,4.0,,,,"{""kernel"": ""linear"", ""lam"": 1}",0
+cristiano_s1,krr_auto,4,0,ok,1040,178,44,0.91,4.0,,,,"{""kernel"": ""linear"", ""lam"": 1}",0
+cristiano_s1,krr_auto,4,1,ok,1041,178,44,0.97,4.0,,,,"{""kernel"": ""linear"", ""lam"": 1}",0
+cristiano_s1,krr_auto,4,2,ok,1042,178,44,0.57,4.0,,,,"{""kernel"": ""linear"", ""lam"": 1}",0
+cristiano_s1,krr_auto,4,3,ok,1043,177,45,1.04,14.0,,,,"{""kernel"": ""rbf"", ""gamma_mult"": 0.01, ""lam"": 0.0001}",0
+cristiano_s1,krr_auto,4,4,ok,1044,177,45,0.96,4.0,,,,"{""kernel"": ""linear"", ""lam"": 1}",0
+cristiano_s1,logreg_enet,0,0,ok,1000,178,44,56.47,5.0,,,,"{""C"": 0.1, ""l1_ratio"": 0.1}",0
+cristiano_s1,logreg_enet,0,1,ok,1001,177,45,73.62,6.0,,,,"{""C"": 100, ""l1_ratio"": 0.5}",0
+cristiano_s1,logreg_enet,0,2,ok,1002,178,44,73.37,1.0,,,,"{""C"": 10, ""l1_ratio"": 0.5}",0
+cristiano_s1,logreg_enet,0,3,ok,1003,178,44,55.55,10.0,,,,"{""C"": 10, ""l1_ratio"": 0.9}",0
+cristiano_s1,logreg_enet,0,4,ok,1004,177,45,76.13,1.0,,,,"{""C"": 10, ""l1_ratio"": 0.5}",0
+cristiano_s1,logreg_enet,1,0,ok,1010,176,46,73.3,1.0,,,,"{""C"": 10, ""l1_ratio"": 0.5}",0
+cristiano_s1,logreg_enet,1,1,ok,1011,178,44,74.79,6.0,,,,"{""C"": 100, ""l1_ratio"": 0.5}",0
+cristiano_s1,logreg_enet,1,2,ok,1012,177,45,72.27,1.0,,,,"{""C"": 10, ""l1_ratio"": 0.5}",0
+cristiano_s1,logreg_enet,1,3,ok,1013,180,42,59.87,8.0,,,,"{""C"": 10, ""l1_ratio"": 0.1}",0
+cristiano_s1,logreg_enet,1,4,ok,1014,177,45,71.06,1.0,,,,"{""C"": 10, ""l1_ratio"": 0.5}",0
+cristiano_s1,logreg_enet,2,0,ok,1020,178,44,74.13,10.0,,,,"{""C"": 10, ""l1_ratio"": 0.9}",0
+cristiano_s1,logreg_enet,2,1,ok,1021,176,46,71.34,9.0,,,,"{""C"": 100, ""l1_ratio"": 0.1}",0
+cristiano_s1,logreg_enet,2,2,ok,1022,179,43,73.98,10.0,,,,"{""C"": 10, ""l1_ratio"": 0.9}",0
+cristiano_s1,logreg_enet,2,3,ok,1023,178,44,75.35,1.0,,,,"{""C"": 10, ""l1_ratio"": 0.5}",0
+cristiano_s1,logreg_enet,2,4,ok,1024,177,45,37.87,9.0,,,,"{""C"": 100, ""l1_ratio"": 0.1}",0
+cristiano_s1,logreg_enet,3,0,ok,1030,177,45,63.87,6.0,,,,"{""C"": 100, ""l1_ratio"": 0.5}",0
+cristiano_s1,logreg_enet,3,1,ok,1031,178,44,69.46,5.0,,,,"{""C"": 0.1, ""l1_ratio"": 0.1}",0
+cristiano_s1,logreg_enet,3,2,ok,1032,179,43,77.32,5.0,,,,"{""C"": 0.1, ""l1_ratio"": 0.1}",0
+cristiano_s1,logreg_enet,3,3,ok,1033,177,45,73.14,1.0,,,,"{""C"": 10, ""l1_ratio"": 0.5}",0
+cristiano_s1,logreg_enet,3,4,ok,1034,177,45,71.34,5.0,,,,"{""C"": 0.1, ""l1_ratio"": 0.1}",0
+cristiano_s1,logreg_enet,4,0,ok,1040,178,44,77.99,11.0,,,,"{""C"": 1, ""l1_ratio"": 0.5}",0
+cristiano_s1,logreg_enet,4,1,ok,1041,178,44,48.1,8.0,,,,"{""C"": 10, ""l1_ratio"": 0.1}",0
+cristiano_s1,logreg_enet,4,2,ok,1042,178,44,70.49,6.0,,,,"{""C"": 100, ""l1_ratio"": 0.5}",0
+cristiano_s1,logreg_enet,4,3,ok,1043,177,45,37.28,8.0,,,,"{""C"": 10, ""l1_ratio"": 0.1}",0
+cristiano_s1,logreg_enet,4,4,ok,1044,177,45,71.8,6.0,,,,"{""C"": 100, ""l1_ratio"": 0.5}",0
+cristiano_s1,logreg_l2,0,0,ok,1000,178,44,0.81,5.0,,,,"{""C"": 100}",0
+cristiano_s1,logreg_l2,0,1,ok,1001,177,45,1.19,4.0,,,,"{""C"": 10}",0
+cristiano_s1,logreg_l2,0,2,ok,1002,178,44,1.26,5.0,,,,"{""C"": 100}",0
+cristiano_s1,logreg_l2,0,3,ok,1003,178,44,0.83,5.0,,,,"{""C"": 100}",0
+cristiano_s1,logreg_l2,0,4,ok,1004,177,45,1.29,4.0,,,,"{""C"": 10}",0
+cristiano_s1,logreg_l2,1,0,ok,1010,176,46,1.24,4.0,,,,"{""C"": 10}",0
+cristiano_s1,logreg_l2,1,1,ok,1011,178,44,1.25,5.0,,,,"{""C"": 100}",0
+cristiano_s1,logreg_l2,1,2,ok,1012,177,45,0.79,5.0,,,,"{""C"": 100}",0
+cristiano_s1,logreg_l2,1,3,ok,1013,180,42,1.36,3.0,,,,"{""C"": 0.1}",0
+cristiano_s1,logreg_l2,1,4,ok,1014,177,45,0.82,5.0,,,,"{""C"": 100}",0
+cristiano_s1,logreg_l2,2,0,ok,1020,178,44,1.27,5.0,,,,"{""C"": 100}",0
+cristiano_s1,logreg_l2,2,1,ok,1021,176,46,0.81,5.0,,,,"{""C"": 100}",0
+cristiano_s1,logreg_l2,2,2,ok,1022,179,43,1.29,4.0,,,,"{""C"": 10}",0
+cristiano_s1,logreg_l2,2,3,ok,1023,178,44,1.24,5.0,,,,"{""C"": 100}",0
+cristiano_s1,logreg_l2,2,4,ok,1024,177,45,0.82,5.0,,,,"{""C"": 100}",0
+cristiano_s1,logreg_l2,3,0,ok,1030,177,45,1.62,4.0,,,,"{""C"": 10}",0
+cristiano_s1,logreg_l2,3,1,ok,1031,178,44,1.36,5.0,,,,"{""C"": 100}",0
+cristiano_s1,logreg_l2,3,2,ok,1032,179,43,0.8,5.0,,,,"{""C"": 100}",0
+cristiano_s1,logreg_l2,3,3,ok,1033,177,45,1.3,5.0,,,,"{""C"": 100}",0
+cristiano_s1,logreg_l2,3,4,ok,1034,177,45,1.31,5.0,,,,"{""C"": 100}",0
+cristiano_s1,logreg_l2,4,0,ok,1040,178,44,1.24,5.0,,,,"{""C"": 100}",0
+cristiano_s1,logreg_l2,4,1,ok,1041,178,44,0.85,4.0,,,,"{""C"": 10}",0
+cristiano_s1,logreg_l2,4,2,ok,1042,178,44,1.34,3.0,,,,"{""C"": 0.1}",0
+cristiano_s1,logreg_l2,4,3,ok,1043,177,45,1.55,5.0,,,,"{""C"": 100}",0
+cristiano_s1,logreg_l2,4,4,ok,1044,177,45,1.29,0.0,,,,"{""C"": 1}",0
+cristiano_s1,majority,0,0,ok,1000,178,44,0.02,,,,,{},0
+cristiano_s1,majority,0,1,ok,1001,177,45,0.02,,,,,{},0
+cristiano_s1,majority,0,2,ok,1002,178,44,0.02,,,,,{},0
+cristiano_s1,majority,0,3,ok,1003,178,44,0.03,,,,,{},0
+cristiano_s1,majority,0,4,ok,1004,177,45,0.02,,,,,{},0
+cristiano_s1,majority,1,0,ok,1010,176,46,0.02,,,,,{},0
+cristiano_s1,majority,1,1,ok,1011,178,44,0.03,,,,,{},0
+cristiano_s1,majority,1,2,ok,1012,177,45,0.02,,,,,{},0
+cristiano_s1,majority,1,3,ok,1013,180,42,0.03,,,,,{},0
+cristiano_s1,majority,1,4,ok,1014,177,45,0.02,,,,,{},0
+cristiano_s1,majority,2,0,ok,1020,178,44,0.02,,,,,{},0
+cristiano_s1,majority,2,1,ok,1021,176,46,0.03,,,,,{},0
+cristiano_s1,majority,2,2,ok,1022,179,43,0.02,,,,,{},0
+cristiano_s1,majority,2,3,ok,1023,178,44,0.03,,,,,{},0
+cristiano_s1,majority,2,4,ok,1024,177,45,0.02,,,,,{},0
+cristiano_s1,majority,3,0,ok,1030,177,45,0.02,,,,,{},0
+cristiano_s1,majority,3,1,ok,1031,178,44,0.03,,,,,{},0
+cristiano_s1,majority,3,2,ok,1032,179,43,0.02,,,,,{},0
+cristiano_s1,majority,3,3,ok,1033,177,45,0.03,,,,,{},0
+cristiano_s1,majority,3,4,ok,1034,177,45,0.02,,,,,{},0
+cristiano_s1,majority,4,0,ok,1040,178,44,0.02,,,,,{},0
+cristiano_s1,majority,4,1,ok,1041,178,44,0.03,,,,,{},0
+cristiano_s1,majority,4,2,ok,1042,178,44,0.02,,,,,{},0
+cristiano_s1,majority,4,3,ok,1043,177,45,0.03,,,,,{},0
+cristiano_s1,majority,4,4,ok,1044,177,45,0.02,,,,,{},0
+cristiano_s1,mlp,0,0,ok,1000,178,44,35.45,1.0,,,,"{""hidden_layer_sizes"": [32], ""alpha"": 0.0001, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,0,1,ok,1001,177,45,40.07,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,0,2,ok,1002,178,44,36.52,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,0,3,ok,1003,178,44,41.25,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",5
+cristiano_s1,mlp,0,4,ok,1004,177,45,39.9,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,1,0,ok,1010,176,46,48.22,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,1,1,ok,1011,178,44,40.77,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",5
+cristiano_s1,mlp,1,2,ok,1012,177,45,41.34,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,1,3,ok,1013,180,42,53.15,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,1,4,ok,1014,177,45,60.42,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,2,0,ok,1020,178,44,41.95,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,2,1,ok,1021,176,46,56.38,1.0,,,,"{""hidden_layer_sizes"": [32], ""alpha"": 0.0001, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,2,2,ok,1022,179,43,34.39,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,2,3,ok,1023,178,44,40.98,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,2,4,ok,1024,177,45,39.49,10.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.0001, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,3,0,ok,1030,177,45,40.92,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,3,1,ok,1031,178,44,60.42,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,3,2,ok,1032,179,43,42.59,6.0,,,,"{""hidden_layer_sizes"": [64, 32], ""alpha"": 0.1, ""learning_rate_init"": 0.0003}",7
+cristiano_s1,mlp,3,3,ok,1033,177,45,38.51,1.0,,,,"{""hidden_layer_sizes"": [32], ""alpha"": 0.0001, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,3,4,ok,1034,177,45,38.08,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,4,0,ok,1040,178,44,61.2,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,4,1,ok,1041,178,44,42.27,6.0,,,,"{""hidden_layer_sizes"": [64, 32], ""alpha"": 0.1, ""learning_rate_init"": 0.0003}",7
+cristiano_s1,mlp,4,2,ok,1042,178,44,38.68,0.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.01, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,4,3,ok,1043,177,45,41.67,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",6
+cristiano_s1,mlp,4,4,ok,1044,177,45,40.6,5.0,,,,"{""hidden_layer_sizes"": [64], ""alpha"": 0.1, ""learning_rate_init"": 0.001}",6
+cristiano_s1,pfn_focus_mix,0,0,ok,1000,178,44,0.12,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,0,1,ok,1001,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,0,2,ok,1002,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,0,3,ok,1003,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,0,4,ok,1004,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,1,0,ok,1010,176,46,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,1,1,ok,1011,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,1,2,ok,1012,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,1,3,ok,1013,180,42,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,1,4,ok,1014,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,2,0,ok,1020,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,2,1,ok,1021,176,46,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,2,2,ok,1022,179,43,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,2,3,ok,1023,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,2,4,ok,1024,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,3,0,ok,1030,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,3,1,ok,1031,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,3,2,ok,1032,179,43,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,3,3,ok,1033,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,3,4,ok,1034,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,4,0,ok,1040,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,4,1,ok,1041,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,4,2,ok,1042,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,4,3,ok,1043,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus_mix,4,4,ok,1044,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,0,0,ok,1000,178,44,0.12,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,0,1,ok,1001,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,0,2,ok,1002,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,0,3,ok,1003,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,0,4,ok,1004,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,1,0,ok,1010,176,46,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,1,1,ok,1011,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,1,2,ok,1012,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,1,3,ok,1013,180,42,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,1,4,ok,1014,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,2,0,ok,1020,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,2,1,ok,1021,176,46,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,2,2,ok,1022,179,43,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,2,3,ok,1023,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,2,4,ok,1024,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,3,0,ok,1030,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,3,1,ok,1031,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,3,2,ok,1032,179,43,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,3,3,ok,1033,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,3,4,ok,1034,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,4,0,ok,1040,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,4,1,ok,1041,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,4,2,ok,1042,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,4,3,ok,1043,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_focus,4,4,ok,1044,177,45,0.1,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,0,0,ok,1000,178,44,0.22,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,0,1,ok,1001,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,0,2,ok,1002,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,0,3,ok,1003,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,0,4,ok,1004,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,1,0,ok,1010,176,46,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,1,1,ok,1011,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,1,2,ok,1012,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,1,3,ok,1013,180,42,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,1,4,ok,1014,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,2,0,ok,1020,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,2,1,ok,1021,176,46,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,2,2,ok,1022,179,43,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,2,3,ok,1023,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,2,4,ok,1024,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,3,0,ok,1030,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,3,1,ok,1031,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,3,2,ok,1032,179,43,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,3,3,ok,1033,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,3,4,ok,1034,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,4,0,ok,1040,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,4,1,ok,1041,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,4,2,ok,1042,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,4,3,ok,1043,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_generic,4,4,ok,1044,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,0,0,ok,1000,178,44,0.13,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,0,1,ok,1001,177,45,0.1,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,0,2,ok,1002,178,44,0.1,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,0,3,ok,1003,178,44,0.1,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,0,4,ok,1004,177,45,0.1,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,1,0,ok,1010,176,46,0.1,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,1,1,ok,1011,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,1,2,ok,1012,177,45,0.1,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,1,3,ok,1013,180,42,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,1,4,ok,1014,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,2,0,ok,1020,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,2,1,ok,1021,176,46,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,2,2,ok,1022,179,43,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,2,3,ok,1023,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,2,4,ok,1024,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,3,0,ok,1030,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,3,1,ok,1031,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,3,2,ok,1032,179,43,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,3,3,ok,1033,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,3,4,ok,1034,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,4,0,ok,1040,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,4,1,ok,1041,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,4,2,ok,1042,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,4,3,ok,1043,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent_long,4,4,ok,1044,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,0,0,ok,1000,178,44,0.11,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,0,1,ok,1001,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,0,2,ok,1002,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,0,3,ok,1003,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,0,4,ok,1004,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,1,0,ok,1010,176,46,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,1,1,ok,1011,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,1,2,ok,1012,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,1,3,ok,1013,180,42,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,1,4,ok,1014,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,2,0,ok,1020,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,2,1,ok,1021,176,46,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,2,2,ok,1022,179,43,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,2,3,ok,1023,178,44,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,2,4,ok,1024,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,3,0,ok,1030,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,3,1,ok,1031,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,3,2,ok,1032,179,43,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,3,3,ok,1033,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,3,4,ok,1034,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,4,0,ok,1040,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,4,1,ok,1041,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,4,2,ok,1042,178,44,0.1,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,4,3,ok,1043,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_latent,4,4,ok,1044,177,45,0.1,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,0,0,ok,1000,178,44,0.12,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,0,1,ok,1001,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,0,2,ok,1002,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,0,3,ok,1003,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,0,4,ok,1004,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,1,0,ok,1010,176,46,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,1,1,ok,1011,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,1,2,ok,1012,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,1,3,ok,1013,180,42,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,1,4,ok,1014,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,2,0,ok,1020,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,2,1,ok,1021,176,46,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,2,2,ok,1022,179,43,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,2,3,ok,1023,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,2,4,ok,1024,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,3,0,ok,1030,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,3,1,ok,1031,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,3,2,ok,1032,179,43,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,3,3,ok,1033,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,3,4,ok,1034,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,4,0,ok,1040,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,4,1,ok,1041,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,4,2,ok,1042,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,4,3,ok,1043,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc_mix,4,4,ok,1044,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,0,0,ok,1000,178,44,0.12,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,0,1,ok,1001,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,0,2,ok,1002,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,0,3,ok,1003,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,0,4,ok,1004,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,1,0,ok,1010,176,46,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,1,1,ok,1011,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,1,2,ok,1012,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,1,3,ok,1013,180,42,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,1,4,ok,1014,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,2,0,ok,1020,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,2,1,ok,1021,176,46,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,2,2,ok,1022,179,43,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,2,3,ok,1023,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,2,4,ok,1024,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,3,0,ok,1030,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,3,1,ok,1031,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,3,2,ok,1032,179,43,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,3,3,ok,1033,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,3,4,ok,1034,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,4,0,ok,1040,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,4,1,ok,1041,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,4,2,ok,1042,178,44,0.09,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,4,3,ok,1043,177,45,0.08,,,100.0,1.0,null,0
+cristiano_s1,pfn_w_canc,4,4,ok,1044,177,45,0.09,,,100.0,1.0,null,0
+cristiano_s1,random_forest,0,0,ok,1000,178,44,92.98,5.0,,,,"{""max_depth"": 10, ""min_samples_leaf"": 1, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,0,1,ok,1001,177,45,92.35,11.0,,,,"{""max_depth"": 10, ""min_samples_leaf"": 2, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,0,2,ok,1002,178,44,92.7,11.0,,,,"{""max_depth"": 10, ""min_samples_leaf"": 2, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,0,3,ok,1003,178,44,89.48,1.0,,,,"{""max_depth"": null, ""min_samples_leaf"": 2, ""max_features"": 0.1}",0
+cristiano_s1,random_forest,0,4,ok,1004,177,45,62.69,5.0,,,,"{""max_depth"": 10, ""min_samples_leaf"": 1, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,1,0,ok,1010,176,46,75.09,5.0,,,,"{""max_depth"": 10, ""min_samples_leaf"": 1, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,1,1,ok,1011,178,44,86.31,0.0,,,,"{""max_depth"": null, ""min_samples_leaf"": 2, ""max_features"": ""sqrt""}",0
+cristiano_s1,random_forest,1,2,ok,1012,177,45,70.9,2.0,,,,"{""max_depth"": null, ""min_samples_leaf"": 1, ""max_features"": 0.1}",0
+cristiano_s1,random_forest,1,3,ok,1013,180,42,94.17,11.0,,,,"{""max_depth"": 10, ""min_samples_leaf"": 2, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,1,4,ok,1014,177,45,86.38,0.0,,,,"{""max_depth"": null, ""min_samples_leaf"": 2, ""max_features"": ""sqrt""}",0
+cristiano_s1,random_forest,2,0,ok,1020,178,44,92.95,11.0,,,,"{""max_depth"": 10, ""min_samples_leaf"": 2, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,2,1,ok,1021,176,46,91.64,4.0,,,,"{""max_depth"": 10, ""min_samples_leaf"": 5, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,2,2,ok,1022,179,43,92.78,10.0,,,,"{""max_depth"": 5, ""min_samples_leaf"": 2, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,2,3,ok,1023,178,44,92.01,11.0,,,,"{""max_depth"": 10, ""min_samples_leaf"": 2, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,2,4,ok,1024,177,45,92.52,5.0,,,,"{""max_depth"": 10, ""min_samples_leaf"": 1, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,3,0,ok,1030,177,45,88.27,1.0,,,,"{""max_depth"": null, ""min_samples_leaf"": 2, ""max_features"": 0.1}",0
+cristiano_s1,random_forest,3,1,ok,1031,178,44,92.55,5.0,,,,"{""max_depth"": 10, ""min_samples_leaf"": 1, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,3,2,ok,1032,179,43,94.57,11.0,,,,"{""max_depth"": 10, ""min_samples_leaf"": 2, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,3,3,ok,1033,177,45,59.83,1.0,,,,"{""max_depth"": null, ""min_samples_leaf"": 2, ""max_features"": 0.1}",0
+cristiano_s1,random_forest,3,4,ok,1034,177,45,91.06,10.0,,,,"{""max_depth"": 5, ""min_samples_leaf"": 2, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,4,0,ok,1040,178,44,61.31,4.0,,,,"{""max_depth"": 10, ""min_samples_leaf"": 5, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,4,1,ok,1041,178,44,93.02,5.0,,,,"{""max_depth"": 10, ""min_samples_leaf"": 1, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,4,2,ok,1042,178,44,92.93,5.0,,,,"{""max_depth"": 10, ""min_samples_leaf"": 1, ""max_features"": 0.3}",0
+cristiano_s1,random_forest,4,3,ok,1043,177,45,89.66,1.0,,,,"{""max_depth"": null, ""min_samples_leaf"": 2, ""max_features"": 0.1}",0
+cristiano_s1,random_forest,4,4,ok,1044,177,45,88.49,2.0,,,,"{""max_depth"": null, ""min_samples_leaf"": 1, ""max_features"": 0.1}",0
+cristiano_s1,svm_linear,0,0,ok,1000,178,44,0.67,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,0,1,ok,1001,177,45,1.21,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,0,2,ok,1002,178,44,0.98,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,0,3,ok,1003,178,44,0.61,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,0,4,ok,1004,177,45,1.2,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,1,0,ok,1010,176,46,1.01,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,1,1,ok,1011,178,44,0.63,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,1,2,ok,1012,177,45,1.02,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,1,3,ok,1013,180,42,1.03,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,1,4,ok,1014,177,45,0.95,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,2,0,ok,1020,178,44,0.6,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,2,1,ok,1021,176,46,1.17,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,2,2,ok,1022,179,43,0.95,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,2,3,ok,1023,178,44,0.62,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,2,4,ok,1024,177,45,1.18,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,3,0,ok,1030,177,45,1.0,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,3,1,ok,1031,178,44,1.05,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,3,2,ok,1032,179,43,0.61,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,3,3,ok,1033,177,45,1.06,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,3,4,ok,1034,177,45,1.18,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,4,0,ok,1040,178,44,1.02,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,4,1,ok,1041,178,44,0.69,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,4,2,ok,1042,178,44,0.96,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,4,3,ok,1043,177,45,0.68,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_linear,4,4,ok,1044,177,45,0.96,0.0,True,,,"{""C"": 1}",0
+cristiano_s1,svm_rbf,0,0,ok,1000,178,44,1.89,6.0,True,,,"{""C"": 10, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,0,1,ok,1001,177,45,1.98,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,0,2,ok,1002,178,44,2.42,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,0,3,ok,1003,178,44,1.82,6.0,True,,,"{""C"": 10, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,0,4,ok,1004,177,45,1.94,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,1,0,ok,1010,176,46,1.98,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,1,1,ok,1011,178,44,1.08,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,1,2,ok,1012,177,45,1.89,6.0,True,,,"{""C"": 10, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,1,3,ok,1013,180,42,1.82,6.0,True,,,"{""C"": 10, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,1,4,ok,1014,177,45,2.12,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,2,0,ok,1020,178,44,1.92,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,2,1,ok,1021,176,46,1.7,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,2,2,ok,1022,179,43,1.87,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,2,3,ok,1023,178,44,1.15,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,2,4,ok,1024,177,45,1.89,6.0,True,,,"{""C"": 10, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,3,0,ok,1030,177,45,1.96,6.0,True,,,"{""C"": 10, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,3,1,ok,1031,178,44,1.91,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,3,2,ok,1032,179,43,1.84,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,3,3,ok,1033,177,45,1.95,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,3,4,ok,1034,177,45,2.39,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,4,0,ok,1040,178,44,2.33,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,4,1,ok,1041,178,44,1.82,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,4,2,ok,1042,178,44,1.15,6.0,True,,,"{""C"": 10, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,4,3,ok,1043,177,45,1.85,6.0,True,,,"{""C"": 10, ""gamma_mult"": 0.1}",0
+cristiano_s1,svm_rbf,4,4,ok,1044,177,45,1.79,9.0,True,,,"{""C"": 100, ""gamma_mult"": 0.1}",0
+cristiano_s1,tabpfn,0,0,ok,1000,178,44,3.52,,,,,{},0
+cristiano_s1,tabpfn,0,1,ok,1001,177,45,0.74,,,,,{},0
+cristiano_s1,tabpfn,0,2,ok,1002,178,44,0.65,,,,,{},0
+cristiano_s1,tabpfn,0,3,ok,1003,178,44,0.56,,,,,{},0
+cristiano_s1,tabpfn,0,4,ok,1004,177,45,0.56,,,,,{},0
+cristiano_s1,tabpfn,1,0,ok,1010,176,46,0.68,,,,,{},0
+cristiano_s1,tabpfn,1,1,ok,1011,178,44,0.65,,,,,{},0
+cristiano_s1,tabpfn,1,2,ok,1012,177,45,0.57,,,,,{},0
+cristiano_s1,tabpfn,1,3,ok,1013,180,42,0.65,,,,,{},0
+cristiano_s1,tabpfn,1,4,ok,1014,177,45,0.56,,,,,{},0
+cristiano_s1,tabpfn,2,0,ok,1020,178,44,0.66,,,,,{},0
+cristiano_s1,tabpfn,2,1,ok,1021,176,46,0.56,,,,,{},0
+cristiano_s1,tabpfn,2,2,ok,1022,179,43,0.66,,,,,{},0
+cristiano_s1,tabpfn,2,3,ok,1023,178,44,0.56,,,,,{},0
+cristiano_s1,tabpfn,2,4,ok,1024,177,45,0.71,,,,,{},0
+cristiano_s1,tabpfn,3,0,ok,1030,177,45,0.56,,,,,{},0
+cristiano_s1,tabpfn,3,1,ok,1031,178,44,0.56,,,,,{},0
+cristiano_s1,tabpfn,3,2,ok,1032,179,43,0.57,,,,,{},0
+cristiano_s1,tabpfn,3,3,ok,1033,177,45,0.66,,,,,{},0
+cristiano_s1,tabpfn,3,4,ok,1034,177,45,0.56,,,,,{},0
+cristiano_s1,tabpfn,4,0,ok,1040,178,44,0.56,,,,,{},0
+cristiano_s1,tabpfn,4,1,ok,1041,178,44,0.66,,,,,{},0
+cristiano_s1,tabpfn,4,2,ok,1042,178,44,0.56,,,,,{},0
+cristiano_s1,tabpfn,4,3,ok,1043,177,45,0.56,,,,,{},0
+cristiano_s1,tabpfn,4,4,ok,1044,177,45,0.56,,,,,{},0
+cristiano_s1,xgboost,0,0,ok,1000,178,44,448.71,7.0,,,,"{""max_depth"": 2, ""learning_rate"": 0.03, ""n_estimators"": 300, ""min_child_weight"": 5, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,0,1,ok,1001,177,45,430.34,9.0,,,,"{""max_depth"": 5, ""learning_rate"": 0.1, ""n_estimators"": 100, ""min_child_weight"": 1, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,0,2,ok,1002,178,44,485.56,11.0,,,,"{""max_depth"": 3, ""learning_rate"": 0.1, ""n_estimators"": 300, ""min_child_weight"": 1, ""reg_lambda"": 10}",0
+cristiano_s1,xgboost,0,3,ok,1003,178,44,447.47,7.0,,,,"{""max_depth"": 2, ""learning_rate"": 0.03, ""n_estimators"": 300, ""min_child_weight"": 5, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,0,4,ok,1004,177,45,447.07,6.0,,,,"{""max_depth"": 5, ""learning_rate"": 0.1, ""n_estimators"": 300, ""min_child_weight"": 5, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,1,0,ok,1010,176,46,452.12,9.0,,,,"{""max_depth"": 5, ""learning_rate"": 0.1, ""n_estimators"": 100, ""min_child_weight"": 1, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,1,1,ok,1011,178,44,448.24,5.0,,,,"{""max_depth"": 3, ""learning_rate"": 0.1, ""n_estimators"": 100, ""min_child_weight"": 5, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,1,2,ok,1012,177,45,480.33,11.0,,,,"{""max_depth"": 3, ""learning_rate"": 0.1, ""n_estimators"": 300, ""min_child_weight"": 1, ""reg_lambda"": 10}",0
+cristiano_s1,xgboost,1,3,ok,1013,180,42,491.2,11.0,,,,"{""max_depth"": 3, ""learning_rate"": 0.1, ""n_estimators"": 300, ""min_child_weight"": 1, ""reg_lambda"": 10}",0
+cristiano_s1,xgboost,1,4,ok,1014,177,45,443.46,5.0,,,,"{""max_depth"": 3, ""learning_rate"": 0.1, ""n_estimators"": 100, ""min_child_weight"": 5, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,2,0,ok,1020,178,44,419.02,6.0,,,,"{""max_depth"": 5, ""learning_rate"": 0.1, ""n_estimators"": 300, ""min_child_weight"": 5, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,2,1,ok,1021,176,46,445.2,3.0,,,,"{""max_depth"": 2, ""learning_rate"": 0.1, ""n_estimators"": 300, ""min_child_weight"": 5, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,2,2,ok,1022,179,43,484.8,11.0,,,,"{""max_depth"": 3, ""learning_rate"": 0.1, ""n_estimators"": 300, ""min_child_weight"": 1, ""reg_lambda"": 10}",0
+cristiano_s1,xgboost,2,3,ok,1023,178,44,451.65,0.0,,,,"{""max_depth"": 3, ""learning_rate"": 0.1, ""n_estimators"": 100, ""min_child_weight"": 1, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,2,4,ok,1024,177,45,384.85,5.0,,,,"{""max_depth"": 3, ""learning_rate"": 0.1, ""n_estimators"": 100, ""min_child_weight"": 5, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,3,0,ok,1030,177,45,445.48,3.0,,,,"{""max_depth"": 2, ""learning_rate"": 0.1, ""n_estimators"": 300, ""min_child_weight"": 5, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,3,1,ok,1031,178,44,407.34,9.0,,,,"{""max_depth"": 5, ""learning_rate"": 0.1, ""n_estimators"": 100, ""min_child_weight"": 1, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,3,2,ok,1032,179,43,456.1,0.0,,,,"{""max_depth"": 3, ""learning_rate"": 0.1, ""n_estimators"": 100, ""min_child_weight"": 1, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,3,3,ok,1033,177,45,357.36,9.0,,,,"{""max_depth"": 5, ""learning_rate"": 0.1, ""n_estimators"": 100, ""min_child_weight"": 1, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,3,4,ok,1034,177,45,359.28,9.0,,,,"{""max_depth"": 5, ""learning_rate"": 0.1, ""n_estimators"": 100, ""min_child_weight"": 1, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,4,0,ok,1040,178,44,393.38,7.0,,,,"{""max_depth"": 2, ""learning_rate"": 0.03, ""n_estimators"": 300, ""min_child_weight"": 5, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,4,1,ok,1041,178,44,402.57,9.0,,,,"{""max_depth"": 5, ""learning_rate"": 0.1, ""n_estimators"": 100, ""min_child_weight"": 1, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,4,2,ok,1042,178,44,407.86,7.0,,,,"{""max_depth"": 2, ""learning_rate"": 0.03, ""n_estimators"": 300, ""min_child_weight"": 5, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,4,3,ok,1043,177,45,387.33,5.0,,,,"{""max_depth"": 3, ""learning_rate"": 0.1, ""n_estimators"": 100, ""min_child_weight"": 5, ""reg_lambda"": 1}",0
+cristiano_s1,xgboost,4,4,ok,1044,177,45,394.11,6.0,,,,"{""max_depth"": 5, ""learning_rate"": 0.1, ""n_estimators"": 300, ""min_child_weight"": 5, ""reg_lambda"": 1}",0

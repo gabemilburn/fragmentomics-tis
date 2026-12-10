@@ -179,6 +179,11 @@ def extract(frag_path: Path, out_dir: Path, sample: str, provenance: dict | None
     for batch in read_batches(frag_path):
         rows += batch.num_rows
         acc.chunk(batch)
+    return write(acc, rows, out_dir, sample, t0, provenance)
+
+
+def write(acc: Accumulator, rows: int, out_dir: Path, sample: str, t0: float, provenance: dict | None = None) -> dict:
+    """Atomically write an accumulator's arrays (stats.npz) and its meta.json; `rows` = rows streamed into it."""
     arrays = acc.arrays()
     n_retained = int(arrays["n_cgw"].sum(dtype=np.int64))
     meta = {"sample": sample, "rows": rows, "retained": n_retained, "excluded": acc.excluded,

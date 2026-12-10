@@ -1,0 +1,48 @@
+{
+ "run": "cristiano_s3",
+ "classes": [
+  "Breast",
+  "Cholangiocarcinoma",
+  "Colorectal",
+  "Gastric",
+  "Lung",
+  "Ovarian",
+  "Pancreatic"
+ ],
+ "n_specimens": 222,
+ "n_patients": 222,
+ "class_counts": {
+  "Breast": 54,
+  "Pancreatic": 34,
+  "Ovarian": 28,
+  "Gastric": 27,
+  "Colorectal": 27,
+  "Lung": 27,
+  "Cholangiocarcinoma": 25
+ },
+ "split_counts": {
+  "test": 222,
+  "train": 888
+ },
+ "n_features": 1536,
+ "missing_values": 0,
+ "specimens_with_missing": 0,
+ "missing_by_modality": {
+  "cov": 0,
+  "histone": 0,
+  "ratio": 0,
+  "states": 0,
+  "zscore": 0
+ },
+ "fragments": {
+  "count": 222.0,
+  "mean": 1638527.0,
+  "std": 25777.0,
+  "min": 1256193.0,
+  "25%": 1640257.0,
+  "50%": 1640257.0,
+  "75%": 1640257.0,
+  "max": 1640257.0
+ },
+ "specimens_below_thinning_target": 1
+}

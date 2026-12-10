@@ -67,7 +67,11 @@ def scale(x: np.ndarray) -> np.ndarray:
 
 def sample_bins(entry: str, target: str = "target55") -> tuple[pd.DataFrame, pd.DataFrame]:
     """Per-bin raw/corrected counts for DELFI 5 Mb and epigenetic bins (all bins, with keep flags)."""
-    a = load(entry)
+    return bins_from_arrays(load(entry), target)
+
+
+def bins_from_arrays(a: dict, target: str = "target55") -> tuple[pd.DataFrame, pd.DataFrame]:
+    """sample_bins on extraction arrays already in memory (e.g. from another cache)."""
     w = gc_weights(a["n_cgw"], ref.gc_target(target))
     out = []
     for bins, key in ((ref.delfi_bins(), "delfi"), (ref.epi_bins(), "epi")):

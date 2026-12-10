@@ -1,0 +1,54 @@
+# Phase IV (PLAN.md): four benchmarks with the Phase I-III roster. Phase I-III packages are imported from ../phase1-3.
+paths:
+  bie: /home/ubuntu/fragmentomics/data/cfDNA-epiTE/4.TEANA.models  # TEANA release (CC BY-NC-ND): read in place, never copied
+  adalsteinsson: /home/ubuntu/fragmentomics/data/adalsteinsson      # SRA RunInfo PRJNA396639 + paper supplement (PMC5673918)
+  pfn_checkpoints: ../phase3/checkpoints
+  thin_cache: cache/thin    # thinned extraction arrays, one directory per seed (gitignored)
+  out: outputs
+
+thinning:
+  seeds: [1, 2, 3]
+  target_study: Adalsteinsson2017   # target rows per specimen = median FinaleDB fragment count of this study's runs
+
+features:
+  min_bin_fragments: 10     # a bin value (cov_, ratio_, epi, arm input) needs >= 10 raw 100-250 bp fragments, else missing
+
+runs:
+  cristiano_full: {cohort: cristiano, depth: full}
+  cristiano_s1: {cohort: cristiano, depth: 1}
+  cristiano_s2: {cohort: cristiano, depth: 2}
+  cristiano_s3: {cohort: cristiano, depth: 3}
+  bie: {cohort: bie}
+  adalsteinsson: {cohort: adalsteinsson}
+
+models:
+  conventional: [majority, logreg_l2, logreg_enet, svm_linear, svm_rbf, krr_auto, klr_auto, random_forest, xgboost, mlp, tabpfn]
+  pfn:                      # frozen Phase III checkpoints (phase3/checkpoints/<run>_ckpt_<tasks>.pt)
+    pca_k: 100              # common train-scaled PCA representation, capped at the training rank
+    n_perm: 32
+    seed: 0
+    checkpoints:
+      pfn_generic: [s_generic, 100000]
+      pfn_latent: [s_latent, 100000]
+      pfn_latent_long: [l_latent, 500000]
+      pfn_focus: [s_focus, 200000]
+      pfn_w_canc: [w_canc, 60000]
+      pfn_w_canc_mix: [w_canc_mix, 60000]
+      pfn_focus_mix: [l_focus_mix, 500000]
+  blends:                   # equal-weight probability averages (adapted Phase III ensembles F_ens5, F_ens5_lr)
+    pfn_ens5: [pfn_latent_long, pfn_focus, pfn_w_canc, pfn_w_canc_mix, pfn_focus_mix]
+    pfn_ens5_lr: [pfn_latent_long, pfn_focus, pfn_w_canc, pfn_w_canc_mix, pfn_focus_mix, logreg_l2]
+  extra:                    # run-specific references
+    bie: [teana_gbm]
+    adalsteinsson: [meta_depth, meta_tf, meta_depth_tf]
+  teana_gbm:                # TEANA-Top.R caret/gbm grid; interaction.depth d -> trees with d splits (d + 1 leaves)
+    grid: {n_estimators: [50, 100, 150, 200, 300], interaction_depth: [1, 3, 5],
+           learning_rate: [0.01, 0.05, 0.1, 0.2, 0.3], min_samples_leaf: [10, 15, 20]}
+    subsample: 0.5          # gbm bag.fraction default
+  meta:                     # Adalsteinsson metadata-only baselines (L2 logistic regression, Phase I grid)
+    meta_depth: [log10_fragments]
+    meta_tf: [tumor_fraction]
+    meta_depth_tf: [log10_fragments, tumor_fraction]
+
+bootstrap: {n: 10000, seed: 42}
+runtime: {cpu_workers: 18, extract_workers: 12}

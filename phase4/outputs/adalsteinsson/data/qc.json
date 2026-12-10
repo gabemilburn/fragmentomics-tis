@@ -1,0 +1,38 @@
+{
+ "run": "adalsteinsson",
+ "classes": [
+  "Breast",
+  "Prostate"
+ ],
+ "n_specimens": 528,
+ "n_patients": 528,
+ "class_counts": {
+  "Breast": 400,
+  "Prostate": 128
+ },
+ "split_counts": {
+  "test": 528,
+  "train": 2112
+ },
+ "n_features": 1536,
+ "missing_values": 3,
+ "specimens_with_missing": 1,
+ "missing_by_modality": {
+  "cov": 0,
+  "histone": 1,
+  "ratio": 0,
+  "states": 2,
+  "zscore": 0
+ },
+ "fragments": {
+  "count": 528.0,
+  "mean": 1686736.0,
+  "std": 787695.0,
+  "min": 61198.0,
+  "25%": 1122062.0,
+  "50%": 1596991.0,
+  "75%": 2216729.0,
+  "max": 4427405.0
+ },
+ "specimens_below_thinning_target": 282
+}
