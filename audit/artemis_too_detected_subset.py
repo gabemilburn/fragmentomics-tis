@@ -22,6 +22,8 @@ import pandas as pd
 DATA = Path("/home/ubuntu/fragmentomics/data/artemis2024/data")
 OUT = Path(__file__).resolve().parent / "artemis_too_detected_subset.csv"
 IDMAP = Path(__file__).resolve().parent / "cristiano_id_map.csv"
+# The audit crosswalk covers only the 423 DELFI patients; the Phase II manifest also maps the lung-monitoring draws.
+P2_MANIFEST = Path(__file__).resolve().parent.parent / "phase2/metadata/manifest.csv"
 CLASSES = ["Breast", "Cholangiocarcinoma", "Colorectal", "Gastric", "Lung", "Ovarian", "Pancreatic"]
 SPEC = 0.90
 
@@ -86,7 +88,9 @@ def main() -> None:
     # One PGDX can have two FinaleDB runs (CGPLPA95: EE88323, EE88324); keep both, ';'-joined.
     idmap = pd.read_csv(IDMAP).groupby("PGDX").agg(Patient=("Patient", "first"), EE=("EE", lambda s: ";".join(s.dropna())))
     out["patient"] = out.id.map(idmap["Patient"]).fillna(out.id.map(lm.set_index("sample")["Patient"]))
-    out["finaledb_ee"] = out.id.map(idmap["EE"])
+    p2 = pd.read_csv(P2_MANIFEST)
+    p2ee = p2[p2.in_artemis_too].groupby("pgdx").entry.agg(lambda s: ";".join(sorted(s)))
+    out["finaledb_ee"] = out.id.map(idmap["EE"]).fillna(out.id.map(p2ee))  # blank = not in FinaleDB
     out.to_csv(OUT, index=False)
 
     s = out[out.in_published_subset]
